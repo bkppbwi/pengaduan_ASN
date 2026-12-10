@@ -609,7 +609,7 @@ const aduanTersaring = () => S.aduan.filter(a => (S.saring === 'Semua' || a.stat
 
 function vAduanMasuk(k) {
   k.innerHTML = `
-  <div class="kepala-bagian"><div><h2>Aduan masuk</h2><p>Aduan dari seluruh ASN, terbaru di atas. Aduan yang sudah dijawab otomatis dihapus ${JAM_HAPUS} jam setelah dijawab.</p></div></div>
+  <div class="kepala-bagian"><div><h2>Aduan masuk</h2><p>Aduan dari seluruh ASN, terbaru di atas. Aduan yang sudah dijawab otomatis terhapus setelah ${JAM_HAPUS} jam dijawab.</p></div></div>
   ${ringkasan()}
   <div class="saring">
     ${['Semua', 'Menunggu', 'Dijawab'].map(f => `<button class="chip" aria-pressed="${S.saring === f}" data-aksi="saring" data-f="${f}">${f}</button>`).join('')}
