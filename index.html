@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaduan ASN – BKPP Kabupaten Banyuwangi</title>
+<link rel="icon" type="image/png" id="favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hijau:#0B4A2F; --hijau2:#0F6B43; --hijau-muda:#E3F0E8; --emas:#C99A1B; --emas-muda:#F8EFD2;
+  --ink:#14231B; --kertas:#F3F6F2; --putih:#FFFFFF; --garis:#D9E0D8; --abu:#5B6B61;
+  --merah:#B3372B; --judul:'Source Serif 4',Georgia,serif; --teks:'Public Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--teks);color:var(--ink);background:var(--kertas);line-height:1.55;font-size:16px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--judul);line-height:1.2;margin:0;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+.sembunyi{display:none!important}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:8px;padding:.65rem 1.15rem;font-weight:600;cursor:pointer;background:var(--hijau2);color:#fff;min-height:44px;transition:background .15s}
+.btn:hover{background:var(--hijau)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.sekunder{background:#fff;color:var(--hijau);border:1.5px solid var(--hijau2)}
+.btn.sekunder:hover{background:var(--hijau-muda)}
+.btn.kecil{padding:.35rem .8rem;min-height:36px;font-size:.9rem}
+.btn.penuh{width:100%}
+
+/* form */
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 .3rem}
+.isian{width:100%;padding:.65rem .8rem;border:1.5px solid var(--garis);border-radius:8px;background:#fff;min-height:46px;font-size:1rem}
+.isian:focus{border-color:var(--hijau2);outline:none;box-shadow:0 0 0 3px rgba(15,107,67,.18)}
+.isian:disabled{background:#EEF2EE;color:var(--abu)}
+textarea.isian{min-height:140px;resize:vertical}
+.baris{margin-bottom:1rem}
+.petunjuk{font-size:.85rem;color:var(--abu);margin-top:.25rem}
+.galat{background:#FBE9E6;color:var(--merah);border-left:4px solid var(--merah);padding:.6rem .8rem;border-radius:6px;margin-bottom:1rem;font-size:.92rem}
+
+/* ===== halaman masuk ===== */
+.auth{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-info{background:#fff;padding:3rem clamp(2rem,6vw,5rem);display:flex;flex-direction:column;justify-content:center}
+.auth-info img.logo{width:132px;height:auto;display:block;margin-bottom:1.5rem}
+.auth-info h1{font-size:clamp(2.1rem,4vw,3.1rem);color:var(--hijau);letter-spacing:-.01em}
+.auth-info .instansi{margin:.8rem 0 0;font-size:1.1rem;font-weight:500;max-width:32ch}
+.auth-info .garis-emas{width:72px;height:4px;background:var(--emas);border-radius:2px;margin:1.5rem 0}
+.auth-info .jelas{margin:0;color:var(--abu);max-width:42ch}
+.auth-info .kaki{margin-top:3rem;font-size:.82rem;color:var(--abu)}
+.auth-form{background:var(--hijau);padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+.kartu-auth{width:100%;max-width:420px;background:#fff;border-radius:14px;padding:1.75rem;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.kartu-auth h2{font-size:1.4rem;margin-bottom:.2rem;color:var(--hijau)}
+.kartu-auth .sub{margin:0 0 1.25rem;color:var(--abu);font-size:.92rem}
+.tab-auth{display:grid;grid-template-columns:1fr 1fr;background:var(--kertas);border-radius:10px;padding:4px;margin-bottom:1.4rem}
+.tab-auth button{background:none;border:0;padding:.6rem;font-weight:600;color:var(--abu);cursor:pointer;border-radius:8px;min-height:42px}
+.tab-auth button[aria-selected=true]{background:#fff;color:var(--hijau);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.catatan-auth{color:rgba(255,255,255,.85);font-size:.85rem;text-align:center;max-width:420px;margin:0}
+
+/* ===== kerangka aplikasi ===== */
+.atas{background:#fff;border-bottom:4px solid var(--emas)}
+.atas-isi{max-width:1120px;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.merek{display:flex;align-items:center;gap:.85rem;min-width:0}
+.merek img{width:48px;height:auto;flex:none}
+.merek small{display:block;font-size:.8rem;color:var(--abu);line-height:1.2}
+.merek strong{display:block;font-family:var(--judul);font-size:1.2rem;color:var(--hijau);line-height:1.2}
+.akun{display:flex;align-items:center;gap:.7rem;flex:none}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--hijau);color:#fff;display:grid;place-items:center;font-weight:600}
+.akun .info{line-height:1.2;text-align:right}
+.akun .info b{display:block;font-size:.92rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akun .info span{font-size:.78rem;color:var(--abu)}
+.menu{background:var(--hijau)}
+.menu-isi{max-width:1120px;margin:0 auto;padding:0 1rem;display:flex;gap:.2rem;overflow-x:auto}
+.menu button{background:none;border:0;padding:.85rem 1.1rem;font-weight:500;color:rgba(255,255,255,.82);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;min-height:48px}
+.menu button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.menu button[aria-current=page]{color:#fff;font-weight:600;border-bottom-color:var(--emas)}
+main.isi{max-width:1120px;margin:0 auto;padding:1.75rem 1.25rem 3rem}
+.kaki-app{text-align:center;color:var(--abu);font-size:.82rem;padding:0 1rem 2rem}
+.kepala-bagian{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.kepala-bagian h2{font-size:1.65rem;color:var(--hijau)}
+.kepala-bagian p{margin:.25rem 0 0;color:var(--abu);font-size:.94rem}
+
+.ringkas{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.25rem}
+.stat{background:#fff;border:1px solid var(--garis);border-left:5px solid var(--hijau2);border-radius:10px;padding:.9rem 1.1rem}
+.stat.tunggu{border-left-color:var(--emas)}
+.stat b{display:block;font-family:var(--judul);font-size:1.9rem;line-height:1.1;color:var(--hijau)}
+.stat span{font-size:.88rem;color:var(--abu)}
+
+.panel{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:1.4rem}
+.panel+.panel{margin-top:1.25rem}
+.panel h3{font-size:1.15rem;margin-bottom:1rem;color:var(--hijau)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.grid2>.panel+.panel{margin-top:0}
+.form-admin{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start}
+.form-admin .baris{margin:0}
+
+/* tabel */
+.bungkus{background:#fff;border:1px solid var(--garis);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{text-align:left;background:var(--hijau-muda);color:var(--hijau);font-weight:600;padding:.75rem .9rem;white-space:nowrap}
+td{padding:.8rem .9rem;border-top:1px solid var(--garis);vertical-align:top}
+tbody tr:hover{background:#FAFCF9}
+td.isi-teks{min-width:240px;white-space:pre-wrap;word-break:break-word}
+.waktu{white-space:nowrap}
+.waktu small{display:block;color:var(--abu)}
+.lencana{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;padding:.18rem .65rem;border-radius:99px;white-space:nowrap}
+.lencana::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.lencana.menunggu{background:var(--emas-muda);color:#7A5600}
+.lencana.dijawab{background:var(--hijau-muda);color:var(--hijau)}
+.kosong{padding:2.5rem 1.25rem;text-align:center;color:var(--abu)}
+.kosong strong{display:block;color:var(--ink);margin-bottom:.25rem;font-size:1.05rem}
+.saring{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.saring .chip{background:#fff;border:1.5px solid var(--garis);border-radius:99px;padding:.35rem .95rem;cursor:pointer;font-weight:600;font-size:.9rem;min-height:40px}
+.saring .chip[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.saring input{flex:1;min-width:200px;max-width:340px}
+
+.pengingat{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--emas-muda);border:1px solid #E5CF8B;border-left:6px solid var(--emas);border-radius:10px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.pengingat.ok{background:var(--hijau-muda);border-color:#B7D6C3;border-left-color:var(--hijau2)}
+.pengingat b{font-family:var(--judul);font-size:1.1rem;display:block}
+.pengingat p{margin:.1rem 0 0;font-size:.92rem;color:var(--abu)}
+.hitung{display:inline-block;background:var(--emas);color:var(--ink);font-size:.74rem;font-weight:700;border-radius:99px;padding:0 .5rem;margin-left:.45rem;min-width:1.35rem;text-align:center;line-height:1.35rem}
+.diedit{display:block;margin-top:.4rem;font-size:.8rem;color:var(--abu);font-style:italic;white-space:normal}
+.lencana.baru{background:var(--emas);color:var(--ink)}
+.lencana.baru::before{background:var(--ink)}
+.jawaban-lama .btn{margin-top:.6rem}
+.bintang{display:inline-flex;gap:0}
+.bintang button{background:none;border:0;font-size:1.7rem;line-height:1;padding:0 .1rem;cursor:pointer;color:#C9D2CB;min-width:38px;min-height:44px;transition:transform .1s}
+.bintang button.isi{color:var(--emas)}
+.bintang button:hover:not(:disabled){transform:scale(1.15)}
+.bintang button:disabled{cursor:wait;opacity:.55}
+.statis{color:var(--emas);letter-spacing:.06em;white-space:nowrap}
+.statis i{font-style:normal;color:#C9D2CB}
+.nomor{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kertas);font-family:var(--judul);font-weight:700;color:var(--hijau)}
+tr.juara{background:var(--emas-muda)}
+tr.juara .nomor{background:var(--emas);color:var(--ink)}
+.anda{font-size:.78rem;color:var(--hijau2);font-weight:600;margin-left:.4rem}
+.tebal{font-family:var(--judul);font-size:1.15rem;font-weight:700;color:var(--hijau)}
+
+/* dialog */
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:0 24px 70px rgba(11,40,26,.4)}
+dialog::backdrop{background:rgba(11,40,26,.6)}
+.dlg{padding:1.5rem;overflow:auto;max-height:92vh}
+.dlg h3{font-size:1.35rem;margin-bottom:1rem;color:var(--hijau)}
+.dlg .aksi{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.25rem;flex-wrap:wrap}
+.kutipan{background:var(--kertas);border-left:4px solid var(--hijau2);padding:.75rem .95rem;border-radius:6px;white-space:pre-wrap;word-break:break-word;margin-bottom:1rem}
+.kutipan small{display:block;color:var(--abu);margin-bottom:.3rem}
+.jawaban-lama{border-left:4px solid var(--emas);background:var(--emas-muda);padding:.75rem .95rem;border-radius:6px;margin-bottom:.7rem;white-space:pre-wrap;word-break:break-word}
+.jawaban-lama small{display:block;color:#6B5010;margin-bottom:.3rem}
+.foto-besar{max-width:100%;border-radius:8px;display:block;margin:0 auto}
+.pratinjau{max-width:220px;border-radius:8px;margin-top:.6rem;display:block}
+
+#toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.75rem 1.2rem;border-radius:10px;z-index:50;max-width:92vw;font-size:.95rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast.salah{background:var(--merah)}
+
+/* ===== layar sedang & HP ===== */
+@media (max-width:960px){
+  .form-admin{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .auth{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .auth-info{padding:1.75rem 1.5rem 1.5rem;align-items:center;text-align:center}
+  .auth-info img.logo{width:84px;margin-bottom:.9rem}
+  .auth-info h1{font-size:1.9rem}
+  .auth-info .instansi{font-size:1rem;margin-top:.5rem}
+  .auth-info .garis-emas{margin:1rem auto}
+  .auth-info .jelas,.auth-info .kaki{display:none}
+  .auth-form{padding:1.5rem 1rem 2rem;justify-content:flex-start}
+  .kartu-auth{padding:1.4rem}
+  .grid2{grid-template-columns:1fr}
+  .ringkas{gap:.6rem}
+  .stat{padding:.7rem .8rem}
+  .stat b{font-size:1.5rem}
+  .stat span{font-size:.8rem}
+  .akun .info{display:none}
+  .merek img{width:42px}
+  .merek strong{font-size:1.05rem}
+  .menu-isi{padding:0}
+  .menu button{flex:1;padding:.8rem .35rem;font-size:.85rem}
+  main.isi{padding:1.25rem .9rem 2rem}
+  .kepala-bagian h2{font-size:1.4rem}
+  /* tabel menjadi kartu */
+  .bungkus{background:transparent;border:0;overflow:visible}
+  table.responsif thead{display:none}
+  table.responsif,table.responsif tbody,table.responsif tr,table.responsif td{display:block;width:100%}
+  table.responsif tr{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:.5rem 0;margin-bottom:.8rem}
+  table.responsif td{border:0;padding:.35rem 1rem}
+  table.responsif td::before{content:attr(data-label);display:block;font-size:.76rem;font-weight:600;color:var(--abu)}
+  td.isi-teks{min-width:0}
+  tbody tr:hover{background:#fff}
+  /* dialog sebagai lembar dari bawah */
+  dialog{margin:auto 0 0 0;width:100%;max-width:none;border-radius:16px 16px 0 0}
+  .dlg{padding:1.25rem}
+  .dlg .aksi .btn{flex:1}
+}
+@media (max-width:480px){
+  .form-admin{grid-template-columns:1fr}
+  .saring input{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="sembunyi" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   PENGATURAN: tempel URL Web App dari Google Apps Script di bawah ini
+   (Deploy > Manage deployments > salin "Web app URL")
+   ===================================================================== */
+const API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT';
+
+/* Lambang Kabupaten Banyuwangi (PNG transparan, tersemat) */
+const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYCAMAAACwUBm+AAABgFBMVEWfk2oMVynwmBGfoZvoZhqinxZoj5dbZVkcIBZgYCIei0zh8eQuLi5ub28valZaimtheYamq6nQzQjf2uGjZCSKd2JcFhbr0KwBmTpqs864uMV4yeW1zNDB2syaLRfGu8bT7OCzw7qUpZ1dYmE6PUG818rrNSGWpp6t3NdcYWCq2Kt0o6PGs7Jzn3OxyLssLzCGfIVCO0Kwxrq70sYA/wB6iILKnHJwgiUuLk5///80a2o7coUA//8yNDV3gn0B0Vi9wRs9REFRHh58hYF//3+qqlX/AAD/AP8VcRVwcKOxcbHCwk94g32hcnLHb2g9P0A+QkE+g5d/fwCqqsa9wEf/f3///3/U1KoAAAABAQEAsk37+/vcu5aI1vcBqkz9+QHo6OrIyMqoqKuVl5d0d3e0trbW19dISElUVlUnKCk0NjaHiIpnaGoRFxPmw5v55wP+//4AwlNZZGcGmEf52AaR5f0BiTn7xwnuyaL5twzb2+U6Q0JxZlTivZgEdzHJqYgGYmXeAAAAgHRSTlP//v/8///9/P3//xYaCP79/gr//v////////7//KX//lvyoZv9pP9cEGELC/8Mpaf+/V9gAar//xgCEP8BTLD//1QFbgIDAQEDBQT/YgX/urv/Agn/AgIGAP7//v/////+/v7+/f7+/v7++v7+/v//BP/8//////////76/////9iXpW4AAFGUSURBVHja3b2HXxvZtiUscUyVgpUsMLZabmI3jp375vvefTnNfN/MFwXYcuUsIxcYDAL8r89e+1SVSgRb2NjQU79uGzCg0qod1o6n0Puc17DaqtVqt2/nvrL04EF3edkWwgyVhmVFsee5E5fnxZFlNZTQFMJeXu52HzxYGo5/we3bf6jVWo8fD3uf9yp8Djha1Yct4DEGpLq09M03K6u4VMvK8BgFQeDjKvHly4u+OMoQsixV5Z9b+ebB0lI19zK3CfPWw+rD4W8BmGGr1arlJebxEyD011+FKUwLYAS+P37/p64Ri8xotJZ8nn0ngaRagq5f/0FKTLWag6NGL9oa3mxgHj4kWekN6SKAbt9e6grLc/3SYDAYiwNkIYqsZhiadBl02enV1Z/Sn/QVYZph2JSCtZYBhN8z8EduJJa/WXrc+w8SGHolQubx1cvN1QHTelyrpXbkmxWozfffq3Hssb4EjAc0g+AAErruOBpdW/lL46vdduSl690uYCKMSPkiiFsQrK3RL4ojVf3++9XVv1uBgiWa9Y/P8sJ6U4AZthLdWVp/tCKEYqlQGnq+AfAgMAgLR2IxCcYEMF1ITVcHak67nX0rfXAInGzCSLEiKYMl+tWxFQqxsr7+81KiWrUbCEy12rrd+m7ZDj1pR1hIJCa6cwoMwJOJhbwc+rKuRGxuSaxC1jJ7Uc/g1OQP6TbgScQnYAMUKWJ5+afa7VZ1+OSmAUPy8lP31/9R8uXdkpgQIrZUlzwebTx3m01IA84pilTPg032Qn1LM4NBciUeKoDeqNIescy1pcTxL7JFaEV4CNJQl75vfFclQ3yTgBkOn1V/NpV45A82BgFUx+jkhARvw9G79KTNMPXUic8BCBu4Bq6haaH8+MwFy/2jVEmWv+R3k/x0SXrIvBOgpSDwlF/XWzcKGLqbn213w0/khDQnRUVz2DCEgANo+Ckag9MYEDBb5gAgJNeZ75FE5y6LEASoqzuZehkhGbXShrdaG9ZuEDDkjh7Fgw0vNHKQJJjAVsIMb3zgYmB8wqV4cnJSzK5zMUpsOqGjp/bH0Y3Q3Rh8T97p5gBDDmH4Tz69tVTE23piICEipcEHQZHAbG2J0saguLO52ce1Q9e9vb29DKcEopx+BXddNbPuWtvwNkpkZq4mWihcieUdLonADzUWFDaKkJKp8MgB03ZCANP/+9evN19v5i+GqVJJECpNQj1gDTZ0evVw4C0v9a6GzVwJMMPhSsMPTIJFN1PVuRwsGxueCV0AMK8nUcmh02cZyvAppa8BShORKhpBYK33ajcGGNLqVdePdCIiVnBpRFKJUaI1+tFSced8XCYx2tkhgCakZ+DZW3rkBysUij+8GcAMie9+PwhMbasdBhsfe62pLt5iCTZGGhn8eQqR1/LK0KkwOgQPkDGJCPkD8U3rhgAzfFwbPnA3XBKYrjf4aGBKQbE0yIBJJSPRofeKD0kP/2jkbOnehrdS+79qNwIYUumWUhxYh1uk4xsff/nlcnlDeqXN/mYOjL5Epp9cpySI/94plqTDDwf+6tUYmU8GZli7XV0JfHjbQ8X/BGBK5dlyKQeMlJYPSwzgIWQGG77lbNmjQenR7auIJT8ZmNaz3oo58E0KAo1P0CQCZnZ3NgOmnwMmrzY5IRrLD+TmhEQmMLY0xQ88Yr+16weGorZH3sBjl/QpAjMoz76cKacEb/Os2mQ2ZwKY9JvuFelXWNpWVx34K9XbteF1A/Os13u0usHkznA/SWDKd17eKZcu5jF5YE59sb/5ui+tDBzTBnGZJ0+uF5hhqzZcj4MBOIzzSQKzUZ7dfnln7i4z381LXgTM5h6sDN2HHpH9ffKPt1vXCkyr2luygw3XJtJruhufBMydly+3yfyWKpvn69H7+B7+gJXxiX1TmB+skqf80zUCU+31lkQ0KEGR7E+yvBuDOQIGulQqVuS1szMVONn3wDFteN0titEH3srD3idmZj4BmOEzih6/izdKFhQp/BhFGmQXNEmKDAdCJ4ipT/Z2+lMCA2VikSGX3bY2SspK9RORKXySPxr+7G2wgdE+ylUPSuX0moXAkMjMJp//vszC0z/rsidpX87KMMvzKTIhMzNQHgx7rX+7FmCIwAx/Ijg8m3EpfRynS6872wzM9p30C2SHKTy4GJjNU8Cwyx7IvA5FBr7y3cPek9qXBwZyWv1GpaCWiDjC2o/kLgTINq6X6bW9u7u7vb07M3c3EZipgZHKhCibDB6JDqfGh18WGIrsnwyr38QDfkBbeuh/dBhw5+V51+5suXiyczEq55saViZWbcOlaPu7Vq310Uzv44BBkmxJuAMpL87HZxugTGdh2Z6dKxf3+pv54ODDXCb1TD6cATlJ3/v1ce+jTXDhY7SIYKmuK/HGRmxrn8pgStIfvRwrEyxwqkaXuyTNY9e01YlJq1bXq6hsDz8/MBSeoUAxrK5YARFN4OKYnxQKsDpt58VlhtSoWO+PQ+fUoPSnoHl7Y5khu+db31WHT1o93PXnBebx42cUHQ0fiIAIeBNlVecTGa80wTlc7swWka16fVZT+tMwPYlMlFIrVyxxzqj6GYEZPqxxzWZpZVX1yLyYXG4OR4ONT0eG2d3LhOMVJS5sTiv1CvnsVGw+bIBf908kMiTMmsBtFldXqpJ2VR9fMTAUKqZZsWG19UyYZGtHYQfmRbeCjY2NqxQZ+KN6Kh87SOmeZPy3PxUJZpkpuSZoBNyCG64SKMMk21ibsroyFTBVbhsbDofVpWUzRhldiotjfBQuTHgHZyQm9UgA5jW/S8KFvpOgqVT670k8THqm1xIZwgPqlN7u8hK3GNH7mLLsP70qoR1o1fMCf+BHAuUtUuKPMrsDCgBmZkvjHy3NnbIxSQmFtKI8NzsLaCSpmdJpSz5D6sRcwoj8EkGjrq6kLUbDqwHmj73q0vpf/+GvjxTTcv3BIIjNDgqxjm0Fg8sLSwlx0e6d2VI+qbktEbmTGpnKZgJMcW5mZoahmSqiTCnwDpcNBiQ0GoqAUTAY+K5lKv/w178+Wm9N1V9U+LCB6T1cbvhoQBmUAjeSxdCtrW7o+R+BC1DZ3iUxGORzVBKPslSpmQyYSpFUaXZ/l3CE1OxsTk2Fd9gEb/he2GVTaEZuUEIvQOBS4P2vT64CmFrvGVmSYC0IRp5lSlQ0XUTB4CP9zzYI3GAyqUmkbrbsyiD7DkUD8u2TtSBoCMrdfXC+qYBhxvMaP8pVuECqPWrHnhtwm5G6NJxCmz6sSrd7t4kPoG6etoxpNgnnx0aNDEvptOmlLx41BVkDAml7NnNE/T78EpmkAwDT/wAwk+XLRGhKgRfaaIZApwihM9goPqBQb3glwASDIG3x2NIcwPKx3KUMWzo4w3zvlEtBs3MYlmCIoTeVfmYu6kBmNjM8mx8AJiM08E7yAfielei/Bjpa/KZ6ZcD4niNR0Y3Q8j66cC/7pQZn40hSrZE41MwSfzqXAJO8yx1ZoN7rT8HxJrIR/Z0MmgBtRraDBMnGiICpXhUwEespRDEYbFztBVKD0oeNbC2K10xdkpign9QZi4nZOQ+YyfB7slJH+pQ8CDK8sWhvOdbgyoHRrUt3A00pRMzHAAwkhrsXSG9e5+v2lcrOhcXa84Hpj6UmxcaPupoTDkYPrhCYmKRQ+Buf8eIePC7R7gCYLIrsX4TAmbrtuQaH5I0NOGMzEo5uXTkwmjn4IsD0If8nFBRUED7m0Ji+0tTP4Yj4s9+/dwLv/SOA2bhSYCKHi59fBBjyJ0AEhoUVqn/J+lsOwVxSZ6/IfX6/BWDQhXk+MMzt2BVVUBfpXzKZlwMm+fD137/e+TzAxFcPTOKNztoYbtrkaKAsZaZ/OrHQ/4ik528GmNLczOz5wPD7IGAosP59MQ2bPgUY/n6pSoc3Hpik6+MCYDZZYmZ2Z8qJ4+6f20M0dW1l8/VvBZhSeQZB0+BCYBBZz97Zl3nOU2LSnzKjdw4wN12VWF5mJ4KDCWD6jAwFj9szQKY/qT6XtjG/GWAoHqIYunQBwXst30mfosfZ7d1EZvrnN1ZNW4y74cCkIxKl2e3t2VNB9ilgkszm7P7+bLFU2Xw9Jd/97QHDyTPP835EtMUB9eCikEC2s7KH5YRD8byEQ//jgLlxxjeIQx4aNkSIrEWpXBpsvAeYcYKSuMzJedXa/ub/DsAMgshwMP6nO7ptRt55Qfo5wLx+PRlPfvR1Y4HxI0N3Fp9iWBZz1MJUYv99wKThH/J3Jzubf5/Vr8+0934EMIObA8zADTu6wdOSBAz+7BpnSi+nYqVsgOseXZfo+v1tAeOZtt1QTSeZ7Oxg7jx0LwYGssITW+m1twd0Xo/nKl5/PDA3SJVKkSEa9aLSTpLpnY5tO6cb7E9JzD0ZXRfr9aSLc+9e/9y2xN8yMEGoi0rxpJEk1LGNoOs4huXmfyFa53hYlISDp/vqqqWYpqnQ1WioKtCBWiVytHdPpmp+y8AMPENXKnt7DaOdjajrtmFPlmE458uTXHLmMf5BGEaHtxssdsjLR3WUafeyueO9e5eTmMqNA0ZamJ17OxVFdJbtrlQoQyFxwAaLVGyC0LajAeau66qqYiyW7HVoLCwsLnZwCaGodZYjupQGfSyh6U+OfP2GJCYwdbtRATBqg5SiYbcZGJUrPbYRevLX+mpT8XwfCz6wUQa1QyPyCnQJAdlpt3VDiaPQWFw06PMwTisqm5u/TWAGKilSHXMBO5gQOKmbOoARR+rRPNZQYRERVkK4URjyaotFnTBgsdItj0KCmTuz/w/B81w/bC8axmJba9v8c02PjM7m6wl73P/t2JiBRyrSIJcCZPr9e3sVBdVSXUAW5klsFKNjRIG/FpmG0U1q45pzyH93Cijzb29v37kzO1swDpNFAIblHZmdTuihmPB6iqbXmwWMDKWD8Kmh7PAkCe6dgBFt7pYo/O75u8L80ZFFj5+MjRQXbkxwbOyO6ZDUaHqhMDt7hy9CRujJ+p2wXC4IW8rMvXzB+qJZrxsEzCBw3TV/UPJs8kg7GY+/V2l0uRnLKIjjV88Jm8KRF4muboeRdxRZotMx6CNPVcmaOOhOKvCkASNTLiTI6IU5wskUoQofvpdQ498CMH7Rs7AbxYvDRbtBpiAFplJXmM0cEjCvFt6+ffWc9OkoNGxRiI6OID/0U6p6dETIWKbtHLZtE1Izy8DIhg5YKKBVMIwfPFBAEOPfBo/xI9Pm7WT4Q6nv7aTA7FTqIdvVtlEoHL99hYugOSIRmS8UID6EyHzhd+/oQ5W+amHvim4LtkgFFZ6Me9GNwuzuHUJGhFasqiw37+N7NwQY37XsbPfUU6HUc6pUqbO7ho0pPCdVev7q7cIrMV++qxbevXp7TFZnfr7w/O3Cwiv6UC17ls1rV5jJdMmqsBhtbXXE7C4jQ4r3ww9NkL9774krbwYwfmQQLNi6pVNMtGAbZiOHzE6lIXSHqIh4DhvzfOEV1Imud89fvTomo/PuHf0DBAkG6MhjzdO0Q17Yw+05aHc7XCaR2f7brHAOiQUK8mtp/8zNBYYCAIfeAMmM5si9bYsih8zO3olqGsIUBMQxAQGhoYuxOD5+9RYXQKEPSWwKdxFCwVjLLjf0/qlx2GnrhVnUGQrOIfIZOn2ZkDm9++BmAUMR47IIZROjljxnJe1bIL99Qqw+Kgh668cJMACF0GDFAjKvFiRcbxfeAhhN1zVNRA2SMWx6U8g2R4JMMpr1CsvtQ0M9KujtRSvt6ryxwJi6oFhnOb/1zkhEhrkvmdCjgtSb3DX5mZSk43fzntXRw6ath6My8uJsg63RiFgydOnOrOgc2uVyWWiawUT4BhtfP7SFWq8L2Ia209ZkYFTf2wMoFCoVcgblvdfbV7+bP7KEbriBRZG4ytEBE5qyp0ZxhJ7GO4XOoVOgfxH6olCLJxMdADcNGGSlKnsNYrFEYQX3H9tW/aRer6uEyrt3xxdJyORFzrxAOtOxm2slD1YEuGzL8KDsuSR3LEIdTQPNKYh2OyTXdH5m72YAYxEwO8RwTaE0yAXJ2R1LVREnk8dhM/tBcSE9egVF0rtKTJDG5lPdJqKXiMxsueyqLrrGiQsT26MvFXQo0wWdnTdElTqiQeaE3k5l76Te0DkACOcL744ZFPz5QVhge4n4RaZjxPX7Xyl1NVw8JO4DwjsDkSmrkboWlI9M3BfZYVKmw8VQZStzQ4G5K9gJwc7u3NtL8pkUGj1Nie5UF0FIDI8oi4j//FX3KyWOFYGKHQzUf/0X/mzGI98fWZCYAnvuzqJhcYrmvO0qE8B8cy3AuIaMGndkCkaGRlvE6j8oKMdnJIZortlUvuq+IWTU2BJ2h+svHG4IRV3zfU8QDS5gnKVgLOpkZfqvbygwpchYbuztJAkS4rmyV50MxIeE5fgMMAUrNBgYIKOoqqKQdz7sCKOjH7b1johGpVLkbLXF7Mz29qypt4168aZKzCAg21vZS4nuTl1mwEmVLgTm+Ph8G0OBE4WMotm8/+bNixcvvrqvNOteSIQlNI1O+/CQbE7kI4d+aJPIbMP82mrx3nk5zpsAjGfaonKvPwZGEV1HJ+PwLgGGuP40poZM9PPCkWUbMQHz4sWbN28ImTrZlLYRkoNboMuGNmFWy0E2Cw6qo3JccKbydBOAsQw7l5jChkxidUrIoVGCyzTAHHM+IgUGEkPgvFDIbxOjOUpJcBiGTTU81DibVXC2FiOZf5BT2v2bAgzWEXsUxTTGEsNBY73uzXO6TgaKHEDndeY8kAi+49/NQ5XUFJg3XfJOTSBTSJaIoIAQqhTME/sr/x4TFGF9HBfcGGACV7UaYtFW6ieZjaFgt3JSpNiIFQnCQpajMC9jyITgvj0PGAqtnxesxCulEkPqpIwiu71QkHtViAQXChF5K4QFqqGBYmdjKjdFlUquXCW/SBLTqOzs5PIvZBIECcYCp1sQBEbRfCEvKadlhhw7ACRvLYxQyYABNPdB9RxQPQCzSyTYit2moxkytdc2onpu4DYbQbk+YPyIUDH48AWiGpyA4cG9Sr2BQEAaDeTnjiyF9CGaf0dAQa+Isr07JTT0rchRqWpo22FTuf8ixeUFRKYJ3XEWkhw5EsEufaFDL9yWI2wT5abrdtfoDELzS1JC1M16JUnxqhQKSHMLGYgiIiMJMKRW9H/h6Ajf8WqSwrwrqKrrCceOYuWrF+OLIFLqGOTTDc6RzyBs8tSmidMMuBa1pf9wJv9wfcBwxxRn6xxZmX5K8fU9hkW8w9uX5QCgcv++osScqHr+DkaHIkVvfkJmCBcxH1mhZdmaHU8CI2UmjppE8uwkR47Nyp5CpE8mxRYXzSSYvH4bM4i4V0ofL9xvG436SSIusCDHb4ELqcVXxEYslhco0fO39PWjcjmft6IfIHmhd2paxhmJATIv7jfr9cjUQfE6fMZBFPhu03DkNDh5rR/qpxLA1wTMwDWJwunZcRws0EqdYCFcXnGiknx0ISJYXhC1t+aRpyJEVMJtYeEtIeOSzMDkPGcMkbjzLCVy523Dgo05gwwJTYzNDcmBGIbnyx0XWBpDwmtYdWbAWQXumoAJLNsx2Clw44sUaRsASHGBdhAusfKCg0H2SBAhtawWniPjTTIz//xVwvxeQWKOvDguB0fslHLGNwdN3TPSh7DlCK+EjeV0LRx5lt22Y2LAaTLv2oDBBgVdURvL2IBvKw2FIWp3BGcashwCAUP2pcmeGnYXb9/1GCVBEnLE0iWT4SjBHR15ZcuQEnMGGEKmPhKaZidy6gg34B33WwsqEsDtZvFkcjjymoCx7Uax3rAd3W7Ui0kRVnsqRBYG0Hu14pg8bQSqx19lyl8uq2RvXr2bd++qbJCTmhL5dQInJFVST9mYzASroq2HUSqoIc5Oob8XZn9fLrTbgnQpS+ZdFzDkkwTobqVhUjSwd3LSkKV3YmFpiuUYDpiILL1duGnpfMi8vJtXPfWIvgj3TB+gDEnfsfD2+e/evZs/MnUjVs8IzIsXXYRNsXAWQ/L1Nntp22oijD9EUbuw0BaW7LdKicw1eSUfzYcUL9ZRjN3Za8inuEDAZL7mFcwvGd3neb77dgEl/fJdj/6B1KmMrRdl0qm3C2/JFhfUULfHIeSkyBCdIQU2CuTRDCCjmxZERmfet7DYCesnFwPzxVKbJauD/PceAUPB0V7FXHRwjk0hDwzrD6ccUmBkoACK60Gf6ANc+EQWr+e90HkPME2FaF5hdm62gEoERUmRvYUw+86dGdFZNFRpfq8XmAFXTPr3ECFhqr4RmkJRZPUon0fI5XxRA1DVeUHCQcICJvOW69bvYHe4HvdO9UwA89X5wJAdDzvOgoyyOxoF1uSmDo3CHS42tW0G5oKQ4EsDk2z6RnzUILWSfmYiv5CDid21Ny/I1CwIlUwvPngrnbdLZodsr2UuiAuBIQJsGdpCgeOlQofuzjMpUKLYcvdOwW53bgYwagJMPzvmplIkYOj9L1yUhwLnJbNyBCYD96QWSHheyf6PI8/z7gZHpmEoSDq8OPe63wQSqO1vz3JVKTKdrjm7K4HR1RyT2bxOYPL9ZOhB5HDgPWUB0DliuHcByMJxATIja7ewyGRqfD+yjfAcFpMzv02ddEciI3ShmB36bPvlzQMmn52qN9D/cnxh9vsdR5DPybogGlh4Pu+WXVWW++kzuO9yqIPefXW+vBCVUeoUFqBRhqtK6CwRJgNDmtVevBnAeKYxITE7dUu8PT81l7Ea8JWFd9Chd5LRkLd2y1K3YGpUFNua919cCAyFF57QDk2V7Aohg+E5Bb0hd0h82rqVr/BfHzChgbJsOmu1U1HPZJ8m69KkLd48IfBWHJU9KNNb7qoqFPApfb1NoeX7gXnxQuY5OZuHGoEwRNPipplZ4lGOxQtFrrtE+6Ms5I87EE85pOxakH1TxPlhVKBNBRjgdxxAIrjmyPIdp2mINUbvBYYCJpUCs0NZ0hYd0WwW/gvCs4wYIenKu15g/MiwlZOTvR1OaFbqqjg+V15kK5mMhlTyyuSjjwHFEeIkuKQF6cTJWZcDtjHvA+bNV/ebqmUfouBGTKhjNBUTGGHbpSMimcfrX6e7lsDUi/IsgUSRzje7Kc9DguouyQqnH+iDeaaDzGOA2JHnB4UPAIMoW6nXAYMeqmrBFs2QhGeu0DnUiHeHatKUd508howv+SWFXBO3TZ1O4o6L9u/44uoI7K0KLeIkA8eQbI9f0afqEZliSMyFLEYi00XRYEHjbk4c5GvaZlkl5eoIc3GxIc1v//pUCXkHVAfa7Q6JTREE5lxHLWtK87KBCLFA4ch1yQSD6lGMhBSEeP72rbTDR56pm7FyLu8diwzpkmmj8Zc3I3qhLaJQIwGKo8W2ya0P52Xwvgwwg8CzTFkdwO0xFTnfIQEYkg2OFbnm9q7g+eUCh0sYRTmSUsNpchjfp6Zafy8yAKZp2yFnOTuh50ZChJ2tLZtIgK6JYrG/eX3ADFzAYtjpAsFQFtPeAwzROOIrhF/hnTjyA5QIEns8z1LDhpi9kunVlfcbGSVW9KckXIdIpkaB20RKz0EywtGMerac8zqACSxSokXdyYYdDSHE+U2ZxOvkTMB8ZlSOAt+TjI6uYzEvv8xeqRw6djOOLw4KOCwgYBZU2BVsFx4F2Hp/aHCFHy15964PGN/DmHn+NGst6fk4vojc4R8IIQZBJSN7JBYwhgJPfiytjUsU2A/CdtsOLa9+fkZGXkrc1BcgIEgaGt4IORlDtj5oQj0fmMGXyOCRIhnpylY9Pe5bJ5G5QJlkSzwMLJkVTmTOe0RnZPsDeIws45JA3XVD3SGbHqrxxTJDUUGzg+6YWXGI0olKvtspJE2cwrtGYDB/k8DRVRpmN9lqi/LjRV0vEwkr5MElo0tc1cJb2SZCXsnC8hD9qWld7JsAzCIDUzC0LdtS7DbY3ja3V4kLbMyXAUYxkgIk7qOu6LKYgaTlh/qC3r5lw8Lho3pkJYlwFhuZ8fUsIibGAnzTRcrUhY3JRMS2TOewI/MQEpj+tVUiA7Mjazua3qifnDSErmmOYUXc1PuhRt5UdNiu0FV2ZdbhLVpGiA+7Kv1DqNtRXblIlwiYw0NAQZHjoWGZescs3EHmwXQ0s3iNwLiGbirmsuMsoo8K7eBPbdFQ1SmAGSesMDQqp/1QdxP4EgHj3SXPPV+ObN2KL8jKIFmlHGqmzMh0hGLanKranimIw7ZSLI67Qb40MN4iSUq9gfULFRkmNRqVCrKaUzY6J5lgjhTgqWCK2dQUPETfBZWisPB9wKBpqMCJXjNUhDBx+M4dTlWNMzJfHpiBZz9VSIXqdPHe0Ap9sLfHWYfnU1+Jq1rgonVZZiHeHblH7xYW3s1bwggttAOcz3zrFF13xCzZ25lCs6mIJNNpHxIHz3J41yAxLkUqSgX5BpnY5NPeKw3x/NUlgDlOvTg6Y7hIQD7Ku3v0nIExOfN7ETBK09QP5bhbwSJkYGHYEnesXMntywND/E5fzo88It9buShNNZXBKRDnI4NT5vCycGQZLDEXpjdRRMH8yTYBEzWbqCvNFoS2hYrbNQKz4asGyrMTwCDtcFHd5IPASCfF8UICjP1eYOLIIA7FOTw1aoZydglnlXnXC8yGb9mGMtHYW1ELx8cfJTCJWgEa2Vw0lpjzy24UXcckMdw0nwIz10BIuWVE1wzMwA2f2o293PxwnYB59bHAyFLcOy5rHyP1i9g9lIMWZ7B58+J+HOMcCa0t1PKRZSlhQS3InrPF5rXamKQxMS8yKJ1MNap14bWQDtUSMDyag2GuN2/OAoOQgCSqSSKih0fekYXVGXYSsJm5sv71tIG40spkWwoaiK0XPgEY9t/cSY4MjmfpujWqE1Ui13QKm/tKHC4Y3pGNPFXseapldqBH3Aqdmx398rGS7I5ZNBr5TnAkqj4JGJDmdFadiJ7tmN6oXo9PtePB9CpNodvlMomM1rXcYGSxvOhdR9OY4J2XDP9iwPAkTqNCXKayg5EKtXB8ca3t+eV07O3C745Us2sLxWoqTeYzbyZZjK2LcrnAp766gyDkhQdCITujN+Qc4DnAPPhirWZGl/hvvULRwEmxPv/0+D1TssfH03w5jbS4zBJRROjYWIKmNpVJYBTRwdzxLGZ1da/k8r4DPXIJIMRK/c1rrRJsrPFwfkMI0WhgPYF4N8F8j5NmzFfT+6rxdgNYmZgYvmHYhrDUXKEJzloxOnZhhmeVtsgSWSwwBmf0kiCyf52VSL+p2yEyeTjBCBstsnG2dMw6weXyTpxkr+C5TTOMotB2jAhNnG8yZw1g0ETF49cdKxI8/a5yLty5AcCULH1Rdtxqbd4wih0ox+OEHVfaZPPLqymSNJNDozxtEFlHR5HhPA2jcTpPAmOYDMyCdoitIFvchleeFYea3rjAK31BYIJQ121nnA53bGR9FxK3e5xsonK5cnv8YUd9dsz4CGHlPM4EM+M/388B0zSQgNlF1Ng1sRVA68i+zUN04V13JZIXL+UrBZpuovPybVYvKWAgh3gGSnFZa7wUjXwaePyViWYaVCbfHVN06aKNs35/zHubTWHIFK9DmtSwQfTQEwJgxMUE7wsB41tpwa3dbmvJojpMCbxNCo9RZFmhsDsKIYPqtDQ4srFIzo6mtYPjROEmNE7a4Vdov0KeM8taSWCEBGahLeC8DoWcNF7QFsNk0OL6SrSuwEZRVLxsQYJD17KiknDIFt6ILqLqpu20bQsTA3iX797Bcx2/ytJ38v1zaXu+wEMYx5NFF6KMbwuqZduhmtI8LtBmwBwSMFrakodyW5Z2uC5gAnQ1cV19uUFUBpN/GMkRSP9HWJuJCq5hYvtf14w87otHJfKo8LtjboiZ51I2F/KPjqyC5anjvvpc2pyAwZAk1tiiBaIrszHcdkc2ZkEPI0PTeVQSG5qyxqFrAwZtZss814Z6BQ8UKJWTekPAmYR2sovBCK0YY8AU0KCoT/8j743MMNZK0sfc2EuxTmhiUeApZJI9OxRRKqZhKklvSPfN/T830ZAIr2R3wkhwTQkCY1B4JXsdrs8rlWLTsNPK0sneTqWiVio7FfWItwXZJvF4ecUU4YGkkeyY+MAkAZmXKyWJ/IQYLzfltCnJFUbg3p725Ai1sdNAAsOzxjF4DJgv8eKGIBLMR3HK9UN76WT69QDjR8JYTBaOVfa4Aa/S71fUsmsZDra/1ON6zOA0VS986mCgFCdxOjrxWBIWHOGKuVu5XpPwIrlSMFxwFpjnmFBfMOSyB/SG80YDzFUUADihnbS2whKPG82uDRi8TZw5wBu6Nvs793bQhoelh7ppJfJy/ysMQ8Yqdl3LC9tg8Dcf4yA/xd+K2uTV0JCZyfiJ6dAR+SUe3Wdc1PCpxky3YJsKuT1DZnxNHSvO7l3zYh1EkPSghcFz6Gne96SIEWCzXk98K6eZyFaS/MSWZcVqHcfaYuqW0IuQRzGw/TrG2iUv1J3QPXfxWQYM9qbUXY6lKUY6Mm0lEk5HFO5w+ybP0b5nWPTLABMDARVzFVlvOCRGsUlV6klKUl7YdKIkItRsqk0WFzOkj7Iv4s86/UZDiY4KC+cAYyXAvOC+cE3THWQZhGFZHUKozJlwPfQmFOm6vJKpU1hS3NvZybeGVxRT9df+5/3TObev7vMFxWqqahzFKlqDMIwNhbufJP7DTmdenX91iue9yoAhh1Qfhe2tQxEa2hZFriHGuGwMKtuHmp2bSL++eaVBYC3qQq1X9u7lz9+oKKHqj07lI6XY0CUHYUlCmhCSrxgvguUrbPxAvtLq6qE6/3YhCx4kN073pmBplRotoBSgmm0m2hYyVhYym227kTMwn90r4ThE4V80de0sK/ndKFjq0Ajno9iK680LmlvepNIzmchlq6pGNgFT4ODhbRYvSGAMgWQVKZLQtpxGuQxghBtY7NZwHrodn9KjiQzelZ8sejEwOIXcsDtijMwOMpxqSFwNoePZJro3Y/FJ/0qtUDKJBGDIL3GuAtGTDBp+Bx6DExzevGjWQ0fD1piyIGDMYMMDLmyLRVA6ObXbtz9x8NTVpzYvOosWx9UbWLF/jzvmd/Yq6PYNyQNjTb5af0974fkjWnH0tG26ZQ4dZPPrvFy9HoUhJnW+ul9XDa1t8ggBCUnoo4iexPdGsXTSP31ewecDRn0PMLJ3c9FuJB3z2KjZMA15CIWIPtCTet7sWix0o4Cg3Ir4T4uROVLnzZC4EDYYWB0OGInlbm11LBerlZOUh20lmx0mTl7NA4MT0qtXeBC4ZgTv2R/jEf9XyALf22mgj3NRP9SS5tbQUy8cx7pg3Ea1xIKzKMNPSQRD3kJP3oeoEcWoTQ4FQHMFCYxqZee3b7WJGHmntw6dlpirBWbrfcBgYJTYR2XvpGIujnNW6Be058nBvrf1/ezocAzebPDOcd49nrBjk6hRvRl7kehwJ8zLOwXjsBthzUOSO9SXnS09KmX9mhdJzFUdHV/6IDDoCFlcFo16Mo4uL0NVbZ0bXN5cwswgeoitpsX/0f8hTq4goVHi0WikxhRid5DB5PFHkqfI0uUpPIcG8xnNuhiYwwSY1pUA84dpgJGHv5iWmU/+ktQTE7WbfwZZnV6ZsO1Dxfp4NcZlNRGRm4TL2ijmcoGONfPcayeaFHEf4vALXReNMlY8ONbpU1EyYGyWmKVhb/jLVQDzJwKGHoodfOhEsh8MWxialGmKLCmuPDlp2M5is47wZmqhkcHD2as+qjeFwIYYjqMxFmqI2LIpMujwaqbfo3m+bSRrAs8DRutYpfoVAfOHXi0ouQDG/dB6wDVz0WYLowuyCNw4s1MROgGjXM5jS4qM0AFXEjEQq8NCaJViRmyq5SbEsBmB0chDHWZny2SLDTC8yVWkAOaktLGh6pod+QCm1ft0YGq92pqP4ueHgQlC28B2jjbRPThttYIi/zKAuQ+e+9WbacXmzPchuIqbwsAApDCk5Z0ll97EoSDyqIs7XJFsN4vjLPg4g9fPgAm+J8s7vBpgXH8EYLzBByXG5q1rZFtOsLsLpwftVcRTsA+Zlnlx+Ys5cfcNcAmFkHOhSc7bilWKN83GLHB6OYPyEu+BHodJ/bR8wsBEWJgXfA/zcDXAeEFgoGo++JCREXIT06GoE6O5x4SPiA352SZBwxGjcr97WVA4rFKUuPlDKFc5GABme2b2SCWobLksEPPWhQUcVlUcn2abU6V+UQJjeqPvW1cCzLDWe2YVA5PC++hDyzZjQx6soE2sekDpgHxqiHNKyHzev5y4yNC7WY8jxgWCYstyY6SqXIkELLzgwWjTPRZPueoMmMHGwNKc0HNX//mqgGk1XADjWB8CBpUUJzmIIF0OgjZO23mKHHgYNrGQKY2333zA4qS5LWwUpB9rFhgDckVdHrUmV26FolCencExKLOFgn3YXpwvpop0HjCh5jRcb/UvpAVXAEyr1zI9tOQ4YfBhYBZBttpCzVpcN/v3KsrTxae2JLKCSP39cWD9HmjeJIvdMCsYYUEBW1wSGHFIjBobeJqmaR2lm1ox37HIR6CcdzbB6x3y1r4JjuOtDq8KmIfk47C13BwNPkDxbMdedJwu5ozHwCAHYWOzok4s5ylFlSwzbzgf89V5HihNzNzndCcWI4ZPdSPBZRY9DXa0trbmEakJk9q4wBCvYRVzC/gnlx0zMGLLiYMrBKa6bPmezc1cH1ikLlBfE7n0L2/0rVOUR88Tu1Mt+6mBXHCmJffPthyOu77pB8lBRx5pCdZyMXXh+UdbLZV8j2IDe2HBtpcpYtXai6FXTOPqs+ux98j2/mhs6a7fWJmGxkwBTLVX/cbyXWMKfx2EHd0O1fpJLs+5Q8ZXMe2kVllXbCw2pOCJK00y/Q25eXPeesSoSW9dqKpI5gXgecCs9dD1A487fHHEEC5i2V4xXYw9ubOWxQfAEBmzg5JAcH0FwPzysDdcUn1sJtSjD/lrz0DDThHph2wxE85TSrICooIpuDZkpk40NjTJUcXJpOybUz3ff67HZgdMH31AehezN9uzv29IXKBdhn6YbrFcFGHkjQ8bnVwZLoEhGlOKdIr3SubSNPxuCh5Dv6a6GvjhFG5pw7ccR6gNWUvhgwl2GmbWOtMWlZMTChEo3o7YpcCikqdSJ9sx8dH9phrTW7dF0gfUETgvEkcibmkLZoT6ZRbEO0gTFuGmX6eT+WeBIRpDN7clAv/R8HbtSoCBpVr1iANwDvED10g4XVJ6tjPgeHsVJU3PkBUweZmt+bSd1vrhqZ7abHVyGRt0vlBYxOJyZ5enbJI8JiYLTSsKbSe3CRa25WRv8lTs06nwHfLWP5qOFgbB7d7tKWzvNMC0esMVaxA5SDR/8LwGlTdBPzVwIkxlZ++Ej4WUKSR5ZhnZYj7vEQE4H0zB7gTIZF2Hb75q1iOx2MUBObKrAx3wZdXsUBxtRqpl5Ae9F70Sjou88Hz5fCrcsYIAEnM1wFR7w+/MgTdFfF0qle7+6LouNzYsC0Vp1FU+LkdbFg2pYJwUVkgEAAmX9hWkDUgZmknOhmtusUBqYWxv9bBh2oeaLppRU+HjGg7JEx0SuDi+4oQTzbyO+9xDYZLYuqPpUeA+6tWuDJjeA3OA+Pr90VLp7t2vv757t8SLMEJjkSyEQg4JxsAx6yfYoLKT+G/FkAfxkmLU+UAdsqcIFriUAlzIvXGOjuRFEpfQ7BwCv5GqGF2csE6OGr2zi4tmvXiv0ZibmyuXE2jOHL8qIyXL0Ww38K4OmMe9f1tqDD4UFJTufj13a2Zmbu5rQOMHbhRyTkYgf+8oJO1JEReMrx4m5Q45rm23tbaI1D8rzIbv1+shgZriUugieRyKTkc0VUwgZ1e5bBkdoRaLFBbgImwq/fPOi0wDAs0MRtZ678mzqwHml9rt4T/4AbjvxUFB6e6tWzP7u7u7M7cYGbk/RSzqBupgbQq3s/kUzHpZIpljt+GoGoKRGUmZUeqerXFzFHBhB+2IpilCby0oJxGATEsVLRvbnsv0QPb39w9mbt2aa/TPc9n3wHsNPFhP/NRrta4GmF6NDLkfRDYG6i7QpbtfA5aXCHP3Z+YSZAa+Kmxu6NS6vA5uMzsqMnUrbRvjGUQB7cQEv3iD2rWukXsG/yd5YVzikeu5QVAmL4XjyvhEgnIZBet6UJ6jl95+ub0NaOYaO5PHwvRT3ku2QPf8eLl6hcDUho/ozoyLKR5wQfDP1+7M13fHra72cjsBIDtCp2LqqatdNCnc3CSr0xBO+6k1wvFbZEUwfs+HqsJCYfafmO4Ia/I4I/WSsy+zBbLaHatYmpvZHb/0rTl1p3/acYPeDWJ9y17z1Z+Hvf/3imwMEF4XHlO8c5nMXeCS3dzLlwe38sBwOUVbVOqV7ABj6W7bbJ0rWHXLM8mgxHGTGK/R1vh8k0LBgEMnfmxZTVTcskOe/4ZwegFDSSNSpIPsmbzcJ20qq5X+Zj6tySzGV9pb5EJ+fThNBDklMEMKLtZLzGTOKaGQ1f321gQwJDKlMTA8c4Z9/BkwSoe3itvkzetpuLlzUhcO3E6pRI9WMzApQRSHYLHQcKU7WChPRLiQZBlM1EzQUlacm3zpWwSNWpkARgZKhqZZG/HKw2kiyCmB4Rzp9z4qBbp3VlzgjOjKbm97l6xM1tNpY6+MZjeyRARFCXwYlY7TY/YSTwVX1QChsUZB0yH3XiiQT+vgeGLLIv6f9uLjlAa6KHw8hFGqs0fa385emawM3FM5tTRZWnMQ6RrdvDVdBDk9MMPa9z7yvmccNlvdl9u4H2l8X8IGJuZXrubvGE9hYvO5Tp3Lt/WJZiNSsWU+OZF4ga0AldCK+LTiiYVG6dVexGHX9yrkkg4SZMju033s0l+wNOPFXdCkEs7ycgfqUvWKJaZGcWQDbVXFwaQaSSWCCM+QrgMVursMmIEnHB1pu5MdueiXd/2qiBMcs5GbMUUXVsPm0RWULtW42WxGUTMfLCb2uk0xhL5IvxO4bFbmbkFGgM02/DXuhpEpV7KQCZoUwFkH/uqwNk1oPTUwtV5LWLK4FJUm5SV5WowMPyy6z1u3UmA2fOSBidZWZEiAnesVHAWE7IGYWH5AwAgZVhnRmu8HQeAR+T8FCwUFIdnhZuzV0fe3mQJDYru9O5OZut2DW7fK6WlCTHspoiHaGz0C97hCYKq96gPhwy+18xwPuKTugO7qYJ9leSanSlCmRcdoNBSYhqTUiu6ZxMpU+qckhg8ZCEplvsjzOJqWw4YMtopcDrIMOCzo719XpIVjigdgkvvZHjOazQp8Et26WQrET8MntasEZth7jJwM+6VxIFn6OvOUMHoH9MxgaYhppcaXkWl2KFhMjne0l7u63rWTMZ4JkbmXAtMOwW/v3Jnh08hMQ29nuOBYa7LY9B/OY3hNV6VMrwujS68MeZ05yCR4riLDgRP2SWiCCFaqU/Q5XAaYXu1PvUeW9Etjjnf365TV4Y72QWBuHfCneWCADMjID9zNQRcS4wyMk2vcIyrDi5zIqlLELUuL2xIb/gluQxIxBAXXZro7uHI0ByHZli/N95EiM6f2sziJ4hndK5XWh1NamOmBadWWzJIvJnTpbkp39/G8EjuDoiBRX2QgcHGsrVreXR9mAzmJH1VD7yRzPJV7DMwOvdWTioLjpEwTzXuFpIzGDHe2fGRhqm9xntOXfAh6v8Jb9BoVdY55zHby0mOZoa+Us3CAbpwCyED9w5TsbnpgUCtY8QF8LiWeAkN0E7YGN4eIaf/gFtIPX389l4TaG4PSqeYrpKcctKZlvqqCAMqMXdfzYlMic2dbVl5x6FbTIFeVpS83+405MrpzfMkIEq8Nr3gg70UCs5OaXhJ1PSqpotWrXbHE/EIyuF7ycYrROCxIgNmd+fbbW7t8TzPyuoWLjPDBhBmeOHfIIUorM0zsrxSFws3Q9QeDUrFYJ0pnMMn929/+xidChkL8wGqU+JnGnPzt8rWyVz2QD4ldk5QYGQ6ULI04+8D6ZjgliZkeGFRqaw2PzW+Wx7s7JxWHBIQ8Etvf/eQmD/Z3d7dZmL6+e079ySRgwpgCAuz9SqjsoukB8eLeXrEYoRfWTGppnNVpyuKI7Hvpl+fY7O/uMm3ia5+1iKwwZIiVi2zM65zpHQS/Voe/DK8cmGpv+MDaCOyc+SWvhH4vIi300S32C9u7JNb7u9vj0OXrc0RmwPsiTYIkTYmjLbMZkfUaFO/1753U4whRI1rv8C8/WCpJ17hJtV++lRnZ7CWZ9966NdtQCTUwqjmV9E4KjLOluxvWCpnK3lUDQ9a8Wl0dgA9oZlKRLN2do0d0CxHj3a8n40h5y5Cib88BJkGGQREC7zzyXDU0iTwOivSY751An9AOI7gRoF7MwyJZ3a1xiJSPIOGKVCjazCxxX5nsBes1/YG5NF0m5pLAwJ4/8lCq3dLTgIkEZUbqyqnEw+7BQWoCzpMYecoxBYQ/qC5fAbksMjxhAszmvT3skGPHAzp3gtKmzFlKYMrSsOBF9nMvy0FS/zWZIMTYlb60MEgL2J4PEvPH4WcAptUarjeI/aIVOrMy30pcSqmD2t6WwdytxP7un2t9kynT0PPz+3nATQmYHS6E9IFNEQSXQZm8dhA5zqQvIiVne0zrXgM4Mr2phTFREQui2nRZ8EsDM6zVHj/yuVrgZFbmLgsE6VTCxRmXg9QxESc9uAiYDd91/YnFRVtbQgIjPQ943N4eqnZn0rg7Zf7VCfiSuGxL5jDD0WOlPDfXyCyMvuV4G9535JI+CzDA+1kjGJg5K7NRKiUUeFKg5fPEFy8G5sxGp0xiNi8snSXQAJiET84czNzKPxRC5oiX8XG9oChzvVtmsMFNrMPPA0x1+FC4GyqRPKeRf9ilNJbcTiPbg12OXuivmbm7G9MCo0lgsvrHa77GmPRTqSGvNCNfgbzRwa0kYttO8qpcKZC2qIgTuDXeubPa611CXi4FDDmmhw+/l/uObG+icpLLusJryhRNkk2bHpitHDD9C4RFuuvfz3FEfSBTQfR623nXVOacLyxvwmHCgS++Gw6ffC5gAPlKgxceOc1SLvmQVyRYmOQJHkivtHF5Vcrnr3LZ26R89rqvsr9Og6L0BdPXl8Ul6arhLIjDuCtLrdofPx8wtf++JFDS29JyTUQEzASZmMm4F4TmI4E53fN+yit9m+MxB4mIbqc3MFdmzwbLiwSVZm74jdZlyN2lgeEKk3RMZH83xpHBJMsal5gQV349nfV9PzD9XINUhXxOnk7uyth+LDJzTO3YVaPfyfA23O+qtdbwMwLT+o9eizxSpOfT4gkw29JhpjkZ+SlyV3NTQTNpY053LSRKhX8CLGOhTKL7/EseoHzyWqYb6E6dqOQp1eGzy+FyWYlpDavfRQMfRwWPY8mvcyKyn3pPigf2E2pxS/ZAXB6Y/ummDuQ/gYtkLrsJ64WQ7ubuQEaPUCQmR/6Gun5Jl3RpYOj3Dx+uutDccdsveaX9CQ6TJooSZyUtzYegOQXMRGthCstO5Qix88FuwiNTuj3mMhn5TSwvXPWg9NfhtCnwjweGLNiSxbZ+HDKRyBzIWvt+hgbRi29vzSRx9jTQnPFKZ/x1RUpLKhycFxsXBRDaU6QNXH7fly1UA1XndIO5fqlg4OOAGdb+7+pK7LMypb0PXF1KckUzabYzT9elf5p7LzZjgpfxuX7qnllYVKL5M0lxTT4FQL+d+ug0XyUrSjupIhnBwLtECvzjgUHkvmQHUpnG+Ye7XyPXmHGLJM05k3MeXAV7DzTvCwlIWFT2RAdpsXN/nzNB36bUMgmckO2E5eV8JitSRBSmdWkD8zHADGt/Gq6rvt9Eo1TTH7eZcc/Dfnaf396SacdcSRuZJGBzLjh4vGaadshp0A6DAmFJFZOLJQf7bNC+TZRJ5mLmft9oVNJxNnSvOgpZ3qVLJDQ/ARg2M49K3Hq2pceDydDgZVZmkgKTWpztDJtbF2BzFph+hgoHiynt390/OEhUKqdMbHTrfal58NQDFcGjX1JWhtUnvS8CDDjkI5donnaqxSpjertJijrNS6eeOyn501tgcFBjKY3nEDQtlKrU56pBpdEoQ1RmOYWc5aN2ZUJZppQhMolMEuRMX4BLamAoovOXL5W3+zRg0EhkDbiWMjG+X0or2btsbTILM8EzMnBIcnLolFzRbv8AYOqARGX1Sez3bipv+CAjkPiEn8B+VpPtJw13A4w1OJw2KtV6t58Ne19KlZaEN5A+2zlVy5YicsB5ElkDk8WwXZm23s3sjcxmoTD0NQM09388fTpPH5TnZGtQUm04GGfWtznlPSORgODsjrkMe+nKOKaGgUEj+yBY/ZO85c8OTK1VGy4tK8Gaz45kzGYmkNkFtWDWxXbl25ksQZATnF1pLrIcZVqPSgowgCFNq0NYMmBmEi+EZBXrmOyIqcjIG7ggaEE2zXfjeLVVHfae/fMXAGb4k225lhn5JP5nkZlLPNOuVIJtbjP9NmuiQbVwezuXJaD3TO8uyZ1zDv0Azng39z1SMA7kV2V17+VBKo8Jf+SexNdJ4XHAHaYuMu6mOrKWvwSPkXq0ZukaAEHNQLPzyGStRGwEoDIHOWC+/Ra9wPvy/1PFj5d5vM7URb6FlYXcHEhPlNbJEzWayE1xNnPZ41K+ZngjMLx/f/xZgUHad11YCFrZ5ksDbE867TGdgZlF0wwBkxgCfnsEyr60x2xBzwCyncG0mxBdBoZ9dvZLDpJcA37V3FHap3lSkg4OVcGBt7DF+RE/Xvmp2ntS+3zA1Gq16j9Z7iiU7e4krAyRNtkXfXfc9UvA7KLTKQVGMht6y7v07va5/rQNS41GMTIgBBn3uhxIgwKFSd49m/Jvb6U5cFasNHaHO+qP7Qvj4gAX2TXrGJHvifXqk9ovnwuY4bMe+WlX7izf4pCAzf9pZFhoDnZTD7udAMOuiBvS6ONEdg6yDjEIx35Sg6b3T5DtgqekHp9/VJKW3Zk0SShDsHIljcRZXn5MGg/cdHhHs73Ao0Dy9rPPA8yQzMvwkeq640Uo2ADHTpuQKW1sXKRPB/z2YGWz8IadC1pGttP+BADDFlUKGIRHRkNS2HZl6M4cBm5/OzW65YbEJbUvYORw1EHuNnUr8NT1Ye/J5yif1Ia9autRPOJQgNtKt2SwFIRnZYaRuZUm78E5tuVbPUjf6cFMGnEmvH6XJERihC/IZgkg9a2kLfvb+RRP1rzK1uV1MkDMuHBxPUjuSk82x2K6Qvlvtf+4RPahML07Gi79XRBEcqmaZodyEMnKkIlL54zpJOXT3W32T4l4bL/Mc9Z9GVHtMl8DDoyUrIzAbn/LbIhbKBBVj100a1GiRq83K9K+sLwEyZkWTuh6gpHBfGn8qPePtatuAxlilnaFdNVId4e5HptgPUPGPr36QUpNplAsMbtpho+dSwKMtMP7acfYQRqVb3OnlDQs+wcHuznuw9KS9n9zQxnigAHjAnlhy+fYUeB7JjdQk3PykOG8Yol5DHkRXmAlC6jsyB0FLo5TziNjBacnAVlq0iQKd47hDWbA7MrsObOcXSQSpKrNzGQ+a3c/MTNj4sOoYGgL+yMScemfMC7wQxSjDHzJIjCd4QXJTTuGF1mPHg9rV9q1WR0OH4ggsNKe/nAUeC6Zemcrp00kr8E5Exhf3xqnDJLcW+Jm0w6+bxF7SsoiNWxfgrY7I509vlFGkKlpgRLlpm/IHaW4oHcywcXyLEM33FL6OEl+gpXq/z+8upb51uNe9ZtGiouj61AkK6L/2SNCZvheMEE/ODM/eleKzWSbz3YeGNnSuL+bebBtpn/0PbA7u+Msr+znvZWXlrE78i1USC2yL3zyqx75AbesEBweyzaChOlL2FMAM/zX3vAb4W/Is2jI7CqKgnWGVpTM+ToZMo44ZwSOh0jzqaaME6clVm683E3rUITXPpum3Qk0ZUR+a+ygUzVi87LBj023Son0OmRpfCnHFhkaNo26urFRXK/2Hl/RINcT6BEi1eT0osjDcZ+uahrpuIwOvY4gsHhA587XclKYE2/bE8w/IW9ZdkGmJpLS2XbOcB8k46DlRk6JuBCbmF20GkQ++SOe6hae76dWMIysjvRMBJGy/p+t1lVM6g+rw+oD03MjK2ZkNBGPcEBsybXHbf5IiycUXFeCwYXDxxzv7O+eDhYzA3LeJX0Q527KOcuSVPv3WI1K8Mqopw8S+qlbI8/yfImMpi/ibHny3abixeojtKB+OjC1Z72WiNdM3VYCF7MRZEhGVtPlgbetQ93WnRSZ5AGZnn/BuDp3RSdjNOCyF6OR5CPShM0MxqpV3tazmY3kkxbtnCRqRNKKWyhJf0AOyVIMndwo8S5NHuqmwanqDjaU/3RFW82qj4I1C4uWPfky3cinyxXsAy0veWnM60hDc9Zvnwbn6yRnOQnP9vY5iMiSSFluas/XJl9TzCjFZYOlBC6gFMkBTNuKhKMxtfKTUHKL7j42mOV49s/DK1gpOWytCxd5F3okHs8Ykx1x1/iUCsO0RgnJ5LsgQ2NIv+35g/dhkzTUz6X5uoPxNTO+ZrklvlxWeSHuuCSZ1OAIFhaXiOQ4eXXpl9um50lHQWgklpH+XUqTbrnWSrV3BcD0HlmW5NWYU2jqHIJgtUUYuegv9BVdkyc2hGuJEdw6tJvv305USocwSHy+liMBt373u3Q8IAGkLEe/zlkHQ1pUKbK4SP1tQ5OTbAgru5uMPpHhDeWcYZA+QD1yKdT+yxUY3++TXwm/PHKVZJUHZqEHASEzMru2dE9saNIjCc04GHyw9yOFBwghGY4PyJbQfyqvgthJEi2nh+/7904kLBy7ad1GkJldDJSaLsUGWrJcBqscyWWPUnZKShWtfrLxJTP1TRSI1PvQCwR81CvUKcACB/LddrfpyVc9pAeT3qGmh56/MfXF5ROuK+WH3k634SW2hWwua5HUjkNUilN6SzoTGaaLxctaMl3KwaSf4UJ0Jn40/LdPB6bbcI3x5mIvCQRsbK32XGa/RPACS0bdpE6EjCLntFiopkVmJJI+34kS7WRjYtIMksJCrwMLS3R7IFm55rTbhjeKojV/LbLMdNCUJDmQRieRe+/RJ9uYX3oPidCNfymWeCKEJYGgyCAccaWWbM+AHtFhkkgMBil/cOim/U8GJicrWNVelLAM3B/4tCsiB6xQHCiaAuEKGvDJ/I1cKUUUWAdRbv0yAbM6/HTj2wrV2M7NsRokplI6iBoEPI7ihKNSJjPgVniC6a1OKzWT/TFnl+PwVzF9wR7aH0VmEtEPErJLV9fCUVeos40iy1tbi+QmkTjwjNw7IGD+bulTgflLrzohMcCfXKA0Oo45GnBXJOmXQpFTsqaLVGhUKqXUiqTGm8IMTwBzysjIPmiokBQWMkisrJrBsCS5M5mYIp1CgaBo6suCTyrAcQ6q0Z4E5tMlBjbGco2J0WeYNpniIL5gOiALJEPdkD7RsgiBWAWOvZGZENCawbTAnFUlNix7ZFlK2TEIjrTuJT57JdnDLYMC1zgkzoJuTba7mqH67sROK4q7r8DGEDAP4sCc+MVOCAvMh3gSnXFsj9mlZseBlT06YsR+Ce+AHxXm/LygdClgsn75PoNCqEhh+TEyeYcRCSL4d6rAmhGaDosHCRAZwqirpfLt5daYSwfiPboCG/NH4jGKPvGbIRCMhaOTplg8qM7Jh1jfSncBtmGE4U87TjJ+T3zwfdbmPInpJ6AkGgRhifikb003VZ9ZjJae2Wm5AABAYGtvHMkkmkGBpJic9ieJt1Z6v1wB8121okmR4eAgeQ4kPmsR26DDJvkrw0qzn1jM5pJ78DLTg72A5DEGHwRmM1lFyZikokIwuHIBHhFvJBBgf5N9TrqpRFFMrA5vey0wnfSAxnPkhfyqK366ipDg4brpTphflge35BoyER8paYkiCLzMMEspgXH0R1ZKKDSJzeC9wJzspDNcpRQTrHUK0m2JRAjcEhh2ZnNhR/zYlON3ywh1D9Pnd9q+wGl6VxMrcXQdWKd+PT8LeEmtk77rLjmDQI0w7Gh0E8W3TUmQPUskiwhwwHEYYd/UKXsMeh0i5VRiRErZvw5KJCpgaw6m+KXU0VfMhOk6Do5xI2BDy3XJvtAjU+20ZLJ2Wl5AMVSKrh9/OjC1Wu+J6f14GnjN4DSQxrmOBKoBzmxwyPR5mT6R1DQQaZfwTpzsi12Kywmdu4FPAAyydtbwtCwNSv6POBhQAo11ghjN9r1mtlRGN03d6TR9nIgbqqQ4yogDXeAyynIOOUWy3CvKxyCD953inn0JQw1cKyOUyAPBRWiHRuSXvDFxIPWxYBGCkYd9iukbInBsnA9JkYXnUWjhNrvjM79KJfr+H10+UBOHCvLGB9tkYYHVMvSxAJAbMm3hYVieeHaAIIXNMxhwdPqmkXS4qgxer/fkYfU7U3Z+TK5yIaOSUW0k5SG20OuNwSSMMC0Ua9Pj5zd1qOX2BzkOtoPYBp+mRYwIXN6LogyRdGuM4rF0BXFo5DcQAcuBGwprBOptk4In0T1qJdbppTxb7dBde1SrXd121upK5EadU69CgeTITWmnTtTB4efkrvl+8qi01HlvOdI2IIiJcJSxrjunb5rXwwheLL5MgZjjtDXGzWajtMY/C1gmfwTNkSXP8kZrLpeRLA4PELG5ln369ztmcKULAukXtVbI2J+VGYoRZby4pYvQ5tL+wLPcNfmsyPaadqY6WFCmwl1LazohEmcurc07Z6Bq+JESQMEBdmNNdLSsQDEIRr5P4LihA1ssN0S7oX4Gl5AIxYPqvw+vag9e7y+13rNVz212zqgs6hVSp3GnnF9UrbRThNyCZ+WWTCHzx/YGG1PoCeOsApNFBId3de2nOFITH2KE3wxD68hzR/TtrIJmfluVZodZzEo2NqCw1QutJCRpLzeCQSk+Iy868VLCZThd09mUO6pavdqqFXhnZAY5opKXKo7puagWD9bkHbLJ8Cx7wqboOMoY/preLyOEa+Tmr9HaGr7I/8zwidOyBTlJCZPtBTHxJTeUa4wQTbPdcc7IC1nBb6pTWd7eJRbr9B7/6rn5tIZ0TVHgu64aJtQrNHU0PXAIhzvxvYjPV9O0CYvJ2xDhi+TbJ49dYpR89t6w0kCs6HrYKz657g0V4qQqHKXEkrCjWxNJTv4H9nKxqZ9W+x9dBVvwpuyfv8SalNaKFbiThKktrDhS6bZkmkqjBws+g415CHU3gtBAidtMzpbPHUnlsC/Crg8+wY6vOP2AD+EyDVax00bajrDbQ3GzABLVe9JYuQbXMVWwSfqVkyYGT9DFfvnHV7xYB1uqWg9XLGILeR9IAUH4Xetn4aZtKNLycV5Ib0LcUXjCW0XOWj/jPqWR1ZfTs9rk39IlnfrG9HMTB9QgDsM+OJldNqJEeChoIh9hrrfWCe68jWEvJZaGtVbrX6+8B+8JZCaUpaUcMOaD4fDnR2qURWuOsDgaR4MtQjsvpKfIO5wsRd+6wAnlr/P+Xc9MrxEgSCQK7Ga5O4pBnCTqd73vH61XezV1AhiidZ766OdLyMvlVhi0esNvlGCUMzSkN+byQ/q3dcUNvKTLVWe9aZPehfQAB57d8UAPtTDwumxgnAt89LmApSmg1IbrhLKtQwIImVLiiJK6lrfmqmRCav9fLcoBo3Utd+Q9uuRIwWXaWUkQh0uCjEaY+m26YQDzuFX9SZg4RUFmn/FHlyyMaXPI26EPFUPIRU56JIPPRK+0i0HSHLLRktHp0cBPInx6SYoBiDAFlkLGJcwOzgzJuoiVJ8MWRXcEjNLJxbuxuV570rrMzovLNUC3nvSGS49Uz08fHwNT7bWe0dfXV8HsMiNr063TG7Dc2DDcDd+LvcDNOnC3tpbR3Kgddmw+DvyQWG6KEbNdQo3Tfi6nn3iVhJ9UEulXRgbnMB3HSA4Z1NoIAWLxoNr75dkzBiZcTH4bBVCKoLixdrmm+cu1zDM5+icVhkPPSUx1iD7R1srqGg63TEyNGXnsaayQ1IxYHwUKyXLtEQEkPKXr2GHUNChYICdEEbSsZ4K7UXhudAyKLmNiRTiOhjhAaSR/swZLYtoxi19b15OcGPloFbn/2hPkA2pWokqOIMr0f678fPnJnEsOWQx7D1u1n5e9pOUjsTGPa71hq/Wfrdp/Q/dS2E1dBEhOaMKb2nbE1X/EmiMv1LZCeuyklW5kIlMO3xvKRCEaoIjFRFZM7DC0Fdha9sgRJ9vJh5nummlbWeYdUKIjaGWJ1OixTJQQMKxKCGm91Vr1ce0LTNFCndbVSKZYjSgBRm7zaa2vNCI+sCWJHEnU7Qi80IkGLva0BiU3UgmhkCRfHu3ClcSRRQCtWTxmicKvStR4jRlJgESNHRE39gdxVzdBrUmL7JTAIc/pWuLXRzhelhdbSGBMDmlJfVfQD/7k8wPDQjlc+lUduWFbMwmYx0lTGy8+Xfru72AZ0kqyg8MMYCHbGFlBcEdk2KMYE1UxP5BmOEQThUMBBAMTwYQgfxDHEBPErhjnCEaljbXQjEYkSOT2EyrN4Xys/vpgCYg8SVNrNS5yoa4TUhBQaz38MjOR/9y6jf2+axHUBMa3WsvSfRSIC4VTTFmi1za7IO70dgwXwQ894A6vX5STuHjbPDougXFAlREw0B/uGtE4AubQDAajKB5RUK6QRoVpJQmtKLHrhivD3r+Mt6BIicHNuRQcXW4z1acBM8TKytZPZCLofSrf5I68hQ0ePmytkwaQmchWfSeNKoZFX8QPoYePwnJZBee6HcxyJIFRRmxjQttAPxQX90imyHLrhqUShbFTx8c2LDBFTVqW4QQw5KT8yHzUqv7xl4+Zof04YNAqDge9GpEXtb6ZOAuYk0D0T6sxuYMolB16ePfLaDUib2NYa8hCqmSWI07xIKsjgXFDbtnA+udI6A7b65DUUpiyykmyl3JLZHfI6zXi71eWJMOayFLX1IAC7JX11Ox8OWDInN3u9X42Ax/APKxNJInx2fCBQPxMZKyTna/kEGvByTgumVqcI2jKZhsQdk5yBRIYtJzzmEI08HTHjF0VMaWeY4PaMgoNXqwsU1jYu33qvSN9b7mES7X3cSPXnwZMrffsvw/XzVCcWaNWq/3yx9p/Dh+uLFOoh8SbMRkjQ6sExX1bXZcDLztaU22uISoSGDdpQbegW8SHIjMTPKZ/RsL87PXq8F/+pXZ6PICYXIvI4UqVKMS/DL84MD34otZP63RzZxra/o0fVHVp/dGqSUwdiQf7MIeMbXcFUX3yV+jPtTmfPAYm5fnk8kJJ4sawZnTYfPRonXs5zsoEzpf4me/r4R8//t19AjCkTu9z6jxoRxq1WnJxBCZ5KSdLw2mcm8V8iC2PImDSEclOgTDNeKdjWFnyTx7+5gXfr4oH+O3/+n5N+eOnvLdPAuYvwydPLuqY/WX4xxYKFa3bte+ImmK1c5QvLGW9G8iT469kkXiutJD/Pp0TopyaW17H8PcfiBpcGBUikmwNe9cGDHG6Jxdzylqr9gc51LO0vmKaluol2HAFTdO0qfIOjqygKLC2pJJiRWpQr3b7PW+dgPn3Vu8agfkwctUar4da+mZlZXV11QojNebUJbKd+vsSM1yKswXXKiOKTRuWurq6svIAJ5fc/sOzVu8zX4Xe578ekwMfkouotb5btpCSZL2Kmigt2Z0s78C79w/xGSBBAcXixlD+iUh8t/SwVSUhaVVrX+CevwgwtYyUU5j7h9uPVoRATT+9kvy3vGQ2PP0nNSLPLn69fZv0pjpMKeTwfxdguMvm8ZNaunOturS08k+ritIgHOIEgqyolEFiWQ3l71YfrXyTdVj+qVZ7WP3nL3PDXwqYxIs9fJyhM1x60F22SXYYICv2yDbDrVsARDGFWF7uPkgwuV37RwqIhl/yVnv/C/bfcXORBilMAAAAAElFTkSuQmCC';
+document.getElementById('favicon').href = LOGO;
+
+
+/* ---------- alat bantu ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+function fmtTgl(s) {
+  const [y, m, d] = String(s || '').split('-');
+  return BULAN[m - 1] ? `${+d} ${BULAN[m - 1]} ${y}` : '';
+}
+const fmtJam = s => String(s || '').slice(0, 5).replace(':', '.') + ' WIB';
+const ringkas = (t, n = 90) => t.length > n ? t.slice(0, n).trim() + '…' : t;
+
+// sessionStorage bisa melempar galat (mode privat tertentu), jadi dibungkus
+const simpanToken = t => { try { t ? sessionStorage.setItem('tk', t) : sessionStorage.removeItem('tk'); } catch (e) {} };
+const ambilToken = () => { try { return sessionStorage.getItem('tk') || ''; } catch (e) { return ''; } };
+
+const S = {
+  token: ambilToken(), user: null, tab: '',
+  aduan: [], jawaban: [], peringkat: [], users: null,
+  saring: 'Semua', cari: '',
+  fotoBaru: null, fotoProses: null, cacheFoto: {},
+  barusaja: new Set(),     // id jawaban yang baru dibuka (diberi label "Baru")
+  sidik: '', sidikTampil: ''  // untuk mendeteksi data berubah atau tidak
+};
+
+
+/* ---------- komunikasi dengan server ---------- */
+async function api(action, data = {}, pakaiToken = true) {
+  if (API_URL.startsWith('GANTI_')) throw new Error('URL Web App belum diisi di index.html.');
+
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, ...data, token: pakaiToken ? S.token : undefined })
+    });
+  } catch (e) {
+    throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet Anda.');
+  }
+
+  let j;
+  try {
+    j = await res.json();
+  } catch (e) {
+    throw new Error('Jawaban server tidak terbaca. Pastikan Web App sudah di-deploy dengan akses "Anyone".');
+  }
+
+  if (!j.ok) {
+    if (j.code === 'AUTH') keluar(false);
+    throw new Error(j.error || 'Terjadi kesalahan.');
+  }
+  return j.data;
+}
+
+async function muatData() {
+  const d = await api('listAduan');
+  S.aduan = d.aduan;
+  S.jawaban = d.jawaban;
+  if (d.peringkat) S.peringkat = d.peringkat;
+  S.sidik = JSON.stringify(d);
+}
+
+async function muatUser() {
+  S.users = await api('listUser');
+}
+
+
+/* ---------- komponen kecil ---------- */
+function toast(pesan, salah) {
+  const t = $('#toast');
+  t.textContent = pesan;
+  t.className = salah ? 'salah' : '';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.add('sembunyi'), 4200);
+}
+
+function buka(html) {
+  const d = $('#dlg');
+  d.innerHTML = `<div class="dlg">${html}</div>`;
+  if (!d.open) d.showModal();
+}
+function tutup() {
+  const d = $('#dlg');
+  if (d.open) d.close();
+}
+// isi dialog dikosongkan saat ditutup supaya tidak ada elemen lama yang tertinggal
+$('#dlg').addEventListener('close', () => { $('#dlg').innerHTML = ''; });
+
+function sibuk(btn, ya, teks) {
+  if (!btn) return;
+  if (ya) {
+    if (!btn.disabled) btn.dataset.t = btn.textContent;
+    btn.textContent = teks || 'Memproses…';
+    btn.disabled = true;
+  } else {
+    btn.textContent = btn.dataset.t || btn.textContent;
+    btn.disabled = false;
+  }
+}
+
+const dataForm = f => Object.fromEntries(new FormData(f).entries());
+const lencana = s => `<span class="lencana ${s === 'Dijawab' ? 'dijawab' : 'menunggu'}">${esc(s)}</span>`;
+const infoEdit = o => o.diedit_tanggal ? `<span class="diedit">Diedit ${fmtTgl(o.diedit_tanggal)}, pukul ${fmtJam(o.diedit_jam)}</span>` : '';
+const tombolFoto = a => a.ada_foto
+  ? `<button class="btn sekunder kecil" data-aksi="foto" data-id="${esc(a.id)}">Lihat foto</button>`
+  : '<span class="petunjuk">Tanpa foto</span>';
+
+const bintangStatis = n => {
+  n = +n || 0;
+  return `<span class="statis" role="img" aria-label="${n} dari 5 bintang">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+};
+
+// Satu blok penilaian untuk satu jawaban. Dibungkus .kotak-nilai supaya
+// bisa diganti sendiri tanpa menggambar ulang seluruh tabel.
+function kotakNilai(j) {
+  const r = +j.rating || 0;
+  const bintang = [1, 2, 3, 4, 5].map(n =>
+    `<button type="button" class="${n <= r ? 'isi' : ''}" data-aksi="nilai" data-id="${esc(j.id)}" data-n="${n}" aria-label="Beri ${n} bintang">★</button>`
+  ).join('');
+  const keterangan = r
+    ? `<span class="diedit">Dinilai ${r} bintang, ${fmtTgl(j.rating_tanggal)} pukul ${fmtJam(j.rating_jam)}</span>`
+    : '<span class="petunjuk" style="display:block">Ketuk bintang untuk menilai jawaban ini</span>';
+  return `<div class="kotak-nilai" data-jid="${esc(j.id)}"><div class="bintang" role="group" aria-label="Penilaian jawaban">${bintang}</div>${keterangan}</div>`;
+}
+const cariKotakNilai = id => [...document.querySelectorAll('.kotak-nilai')].find(el => el.dataset.jid === id);
+
+
+/* ---------- halaman masuk / daftar ---------- */
+function tampilAuth(mode = 'masuk', pesan = '', isi = {}) {
+  const v = k => esc(isi[k] || '');
+  $('#app').innerHTML = `
+  <div class="auth">
+    <section class="auth-info">
+      <img class="logo" src="${LOGO}" alt="Lambang Kabupaten Banyuwangi">
+      <h1>Pengaduan ASN</h1>
+      <p class="instansi">Badan Kepegawaian, Pendidikan dan Pelatihan Kabupaten Banyuwangi</p>
+      <div class="garis-emas" aria-hidden="true"></div>
+      <p class="jelas">Sampaikan aduan Anda dan pantau jawaban dari admin, lengkap dengan tanggal dan jam dijawab.</p>
+      <p class="kaki">Pemerintah Kabupaten Banyuwangi</p>
+    </section>
+    <section class="auth-form">
+      <div class="kartu-auth">
+        <div class="tab-auth" role="tablist">
+          <button role="tab" aria-selected="${mode === 'masuk'}" data-aksi="mode" data-mode="masuk">Masuk</button>
+          <button role="tab" aria-selected="${mode === 'daftar'}" data-aksi="mode" data-mode="daftar">Daftar akun ASN</button>
+        </div>
+        ${pesan ? `<div class="galat" role="alert">${esc(pesan)}</div>` : ''}
+        ${mode === 'masuk' ? `
+        <h2>Selamat datang</h2><p class="sub">Masuk untuk membuat atau melihat aduan.</p>
+        <form data-form="masuk" autocomplete="on">
+          <div class="baris"><label for="u">NIP</label>
+            <input class="isian" id="u" name="username" value="${v('username')}" required autocomplete="username" autocapitalize="none"></div>
+          <div class="baris"><label for="p">Password</label>
+            <input class="isian" id="p" name="password" type="password" required autocomplete="current-password"></div>
+          <button class="btn penuh">Masuk</button>
+        </form>` : `
+        <h2>Buat akun ASN</h2><p class="sub">Isi data diri sesuai kepegawaian Anda.</p>
+        <form data-form="daftar" autocomplete="on">
+          <div class="baris"><label for="n">Nama lengkap</label>
+            <input class="isian" id="n" name="nama" value="${v('nama')}" required autocomplete="name"></div>
+          <div class="baris"><label for="nip">NIP</label>
+            <input class="isian" id="nip" name="nip" value="${v('nip')}" required inputmode="numeric" maxlength="18" pattern="\\d{18}" title="18 digit angka">
+            <div class="petunjuk">18 digit angka, tanpa spasi.</div></div>
+          <div class="baris"><label for="tt">Tempat bertugas</label>
+            <input class="isian" id="tt" name="tempat_tugas" value="${v('tempat_tugas')}" required placeholder="Contoh: SDN 1 Banyuwangi">
+            <div class="petunjuk">Bisa diubah nanti di menu Profil jika pindah tugas.</div></div>
+          <div class="baris"><label for="pw1">Password</label>
+            <input class="isian" id="pw1" name="password" type="password" required minlength="8" autocomplete="new-password">
+            <div class="petunjuk">Minimal 8 karakter.</div></div>
+          <div class="baris"><label for="pw2">Ulangi password</label>
+            <input class="isian" id="pw2" name="password2" type="password" required minlength="8" autocomplete="new-password"></div>
+          <button class="btn penuh">Buat akun</button>
+        </form>`}
+      </div>
+      <p class="catatan-auth">Aduan Anda hanya dapat dilihat oleh Anda dan admin BKPP.</p>
+    </section>
+  </div>`;
+}
+
+
+/* ---------- kerangka aplikasi ---------- */
+const MENU_ADMIN = [['masuk', 'Aduan masuk'], ['peringkat', 'Admin terbaik'], ['pengguna', 'Pengguna'], ['profil', 'Profil']];
+const MENU_ASN = [['aduan', 'Aduan saya'], ['jawaban', 'Jawaban admin'], ['profil', 'Profil']];
+
+function tampilApp() {
+  const admin = S.user.role === 'admin';
+  const menu = admin ? MENU_ADMIN : MENU_ASN;
+  if (!menu.some(m => m[0] === S.tab)) S.tab = menu[0][0];
+
+  $('#app').innerHTML = `
+  <header class="atas"><div class="atas-isi">
+    <div class="merek"><img src="${LOGO}" alt="Lambang Kabupaten Banyuwangi">
+      <div><small>Pemerintah Kabupaten Banyuwangi</small><strong>Pengaduan ASN BKPP</strong></div></div>
+    <div class="akun">
+      <div class="info"><b>${esc(S.user.nama)}</b><span>${admin ? 'Admin' : 'ASN'}</span></div>
+      <div class="avatar" aria-hidden="true">${esc(S.user.nama.trim().charAt(0).toUpperCase())}</div>
+      <button class="btn sekunder kecil" data-aksi="keluar">Keluar</button>
+    </div>
+  </div></header>
+  <nav class="menu" aria-label="Menu utama"><div class="menu-isi">
+    ${menu.map(m => `<button data-aksi="tab" data-tab="${m[0]}" ${S.tab === m[0] ? 'aria-current="page"' : ''}>${m[1]}<span class="hitung sembunyi" data-hitung="${m[0]}"></span></button>`).join('')}
+  </div></nav>
+  <main class="isi"><div id="pengingat"></div><div id="konten"></div></main>
+  <footer class="kaki-app">Badan Kepegawaian, Pendidikan dan Pelatihan Kabupaten Banyuwangi</footer>`;
+  renderTab();
+}
+
+const TAMPILAN = {
+  aduan: vAduanSaya, jawaban: vJawabanSaya, profil: vProfil,
+  masuk: vAduanMasuk, peringkat: vPeringkat, pengguna: vPengguna
+};
+
+function renderTab() {
+  const k = $('#konten');
+  if (!k || !TAMPILAN[S.tab]) return;
+  if (S.tab === 'jawaban') tandaiBaca();
+  TAMPILAN[S.tab](k);
+  S.sidikTampil = S.sidik;
+  perbaruiPengingat();
+}
+
+
+/* ---------- pengingat & notifikasi ---------- */
+const jmlMenunggu = () => S.aduan.filter(a => a.status === 'Menunggu').length;
+const jmlBaru = () => S.jawaban.filter(j => j.dibaca !== '1').length;
+
+function htmlPengingat() {
+  if (S.user.role === 'admin') {
+    const n = jmlMenunggu();
+    if (n) {
+      const sudahDisaring = S.tab === 'masuk' && S.saring === 'Menunggu';
+      return `<div class="pengingat" role="status"><div><b>${n} aduan belum terjawab</b><p>Mohon segera ditindaklanjuti.</p></div>
+        ${sudahDisaring ? '' : '<button class="btn kecil" data-aksi="lihat-menunggu">Lihat aduan</button>'}</div>`;
+    }
+    if (S.tab === 'masuk') {
+      return `<div class="pengingat ok" role="status"><div><b>Semua aduan sudah terjawab</b><p>Tidak ada aduan yang menunggu.</p></div></div>`;
+    }
+    return '';
+  }
+
+  const n = jmlBaru();
+  if (n && S.tab !== 'jawaban') {
+    return `<div class="pengingat" role="status"><div><b>${n} jawaban baru dari admin</b><p>Aduan Anda sudah dijawab atau jawabannya diperbarui.</p></div>
+      <button class="btn kecil" data-aksi="lihat-jawaban">Lihat jawaban</button></div>`;
+  }
+  return '';
+}
+
+function perbaruiPengingat() {
+  const p = $('#pengingat');
+  if (p) p.innerHTML = htmlPengingat();
+
+  const admin = S.user && S.user.role === 'admin';
+  const n = admin ? jmlMenunggu() : jmlBaru();
+  const target = admin ? 'masuk' : 'jawaban';
+  document.querySelectorAll('[data-hitung]').forEach(el => {
+    const tampil = el.dataset.hitung === target && n > 0 && !(target === 'jawaban' && S.tab === 'jawaban');
+    el.textContent = tampil ? n : '';
+    el.classList.toggle('sembunyi', !tampil);
+  });
+  document.title = (n > 0 ? `(${n}) ` : '') + 'Pengaduan ASN – BKPP Kabupaten Banyuwangi';
+}
+
+// Jawaban yang sedang ditampilkan ditandai sudah dibaca. Yang dikirim ke server
+// hanya id yang memang terlihat, jadi jawaban yang baru masuk tidak ikut hangus.
+function tandaiBaca() {
+  const baru = S.jawaban.filter(j => j.dibaca !== '1');
+  if (!baru.length) return;
+  baru.forEach(j => { S.barusaja.add(j.id); j.dibaca = '1'; });
+  api('tandaiDibaca', { ids: baru.map(j => j.id) }).catch(() => {});
+}
+
+
+/* ---------- tampilan ASN ---------- */
+function ringkasan() {
+  const m = jmlMenunggu();
+  return `<div class="ringkas">
+    <div class="stat"><b>${S.aduan.length}</b><span>Total aduan</span></div>
+    <div class="stat tunggu"><b>${m}</b><span>Menunggu jawaban</span></div>
+    <div class="stat"><b>${S.aduan.length - m}</b><span>Sudah dijawab</span></div></div>`;
+}
+
+function vAduanSaya(k) {
+  const baris = S.aduan.map(a => `<tr>
+      <td data-label="Tanggal dan jam" class="waktu">${fmtTgl(a.tanggal)}<small>${fmtJam(a.jam)}</small></td>
+      <td data-label="Isi aduan" class="isi-teks">${esc(a.isi)}${infoEdit(a)}</td>
+      <td data-label="Foto">${tombolFoto(a)}</td>
+      <td data-label="Status">${lencana(a.status)}</td>
+      <td data-label="Aksi"><button class="btn sekunder kecil" data-aksi="edit-aduan" data-id="${esc(a.id)}">Edit</button></td></tr>`).join('');
+
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Aduan saya</h2><p>Semua aduan yang pernah Anda kirim.</p></div>
+    <button class="btn" data-aksi="aduan-baru">Tulis aduan</button></div>
+  ${ringkasan()}
+  ${S.aduan.length
+    ? `<div class="bungkus"><table class="responsif">
+        <thead><tr><th>Tanggal dan jam</th><th>Isi aduan</th><th>Foto</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>${baris}</tbody></table></div>`
+    : `<div class="panel kosong"><strong>Belum ada aduan</strong>Pilih “Tulis aduan” untuk mengirim aduan pertama Anda.</div>`}`;
+}
+
+function vJawabanSaya(k) {
+  const peta = Object.fromEntries(S.aduan.map(a => [a.id, a]));
+  const baris = S.jawaban.map(j => `<tr>
+      <td data-label="Aduan Anda">${esc(ringkas((peta[j.aduan_id] || {}).isi || ''))}</td>
+      <td data-label="Dijawab oleh">${S.barusaja.has(j.id) ? '<span class="lencana baru">Baru</span> ' : ''}<strong>${esc(j.admin_nama)}</strong></td>
+      <td data-label="Jawaban" class="isi-teks">${esc(j.isi)}${infoEdit(j)}</td>
+      <td data-label="Tanggal dijawab" class="waktu">${fmtTgl(j.tanggal)}</td>
+      <td data-label="Jam dijawab" class="waktu">${fmtJam(j.jam)}</td>
+      <td data-label="Penilaian">${kotakNilai(j)}</td></tr>`).join('');
+
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Jawaban admin</h2><p>Jawaban atas aduan Anda. Beri bintang 1 sampai 5 untuk menilai jawabannya.</p></div></div>
+  ${S.jawaban.length
+    ? `<div class="bungkus"><table class="responsif">
+        <thead><tr><th>Aduan Anda</th><th>Dijawab oleh</th><th>Jawaban</th><th>Tanggal dijawab</th><th>Jam dijawab</th><th>Penilaian</th></tr></thead>
+        <tbody>${baris}</tbody></table></div>`
+    : `<div class="panel kosong"><strong>Belum ada jawaban</strong>Aduan yang sudah dijawab admin akan muncul di sini.</div>`}`;
+}
+
+function dialogAduanBaru() {
+  S.fotoBaru = null;
+  S.fotoProses = null;
+  buka(`<h3>Tulis aduan</h3>
+  <form data-form="aduan">
+    <div class="baris"><label for="isi">Isi aduan</label>
+      <textarea class="isian" id="isi" name="isi" required minlength="10" maxlength="2000" placeholder="Tulis aduan Anda dengan jelas: apa yang terjadi, kapan, dan di mana."></textarea>
+      <div class="petunjuk">10 sampai 2000 karakter.</div></div>
+    <div class="baris"><label for="foto">Foto (opsional)</label>
+      <input class="isian" id="foto" type="file" accept="image/jpeg,image/png,image/webp" data-aksi-ubah="foto">
+      <div class="petunjuk">Foto diperkecil otomatis sebelum dikirim.</div>
+      <img id="pratinjau" class="pratinjau sembunyi" alt="Pratinjau foto aduan"></div>
+    <div class="wadah-galat"></div>
+    <div class="aksi"><button type="button" class="btn sekunder" data-aksi="tutup">Batal</button><button class="btn">Kirim aduan</button></div>
+  </form>`);
+}
+
+function dialogEdit(jenis, id) {
+  const aduan = jenis === 'aduan';
+  const o = (aduan ? S.aduan : S.jawaban).find(x => x.id === id);
+  if (!o) return;
+  buka(`<h3>${aduan ? 'Edit aduan' : 'Edit jawaban'}</h3>
+  <form data-form="edit-${jenis}" data-id="${esc(id)}">
+    <div class="baris"><label for="ei">${aduan ? 'Isi aduan' : 'Isi jawaban'}</label>
+      <textarea class="isian" id="ei" name="isi" required minlength="${aduan ? 10 : 3}" maxlength="${aduan ? 2000 : 3000}">${esc(o.isi)}</textarea>
+      <div class="petunjuk">Tanggal dan jam perubahan dicatat otomatis dan ditampilkan bersama ${aduan ? 'aduan' : 'jawaban'} ini.${aduan ? ' Foto tidak dapat diganti.' : ' Penilaian bintang yang sudah diberikan akan direset.'}</div></div>
+    <div class="wadah-galat"></div>
+    <div class="aksi"><button type="button" class="btn sekunder" data-aksi="tutup">Batal</button><button class="btn">Simpan perubahan</button></div>
+  </form>`);
+}
+
+// Foto dikecilkan di browser dulu supaya cepat terkirim dan hemat kuota.
+function kompres(file) {
+  return new Promise((ok, gagal) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const maks = 1280;
+      const skala = Math.min(1, maks / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * skala);
+      c.height = Math.round(img.height * skala);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff';            // PNG transparan jadi putih, bukan hitam
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const d = c.toDataURL('image/jpeg', 0.8);
+      ok({ mime: 'image/jpeg', data: d.split(',')[1], url: d });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      gagal(new Error('File gambar tidak bisa dibaca.'));
+    };
+    img.src = url;
+  });
+}
+
+
+/* ---------- tampilan admin ---------- */
+const cocok = (a, q) => !q || (a.nama + ' ' + a.nip + ' ' + a.tempat_tugas + ' ' + a.isi).toLowerCase().includes(q.toLowerCase());
+const aduanTersaring = () => S.aduan.filter(a => (S.saring === 'Semua' || a.status === S.saring) && cocok(a, S.cari));
+
+function vAduanMasuk(k) {
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Aduan masuk</h2><p>Aduan dari seluruh ASN, terbaru di atas.</p></div></div>
+  ${ringkasan()}
+  <div class="saring">
+    ${['Semua', 'Menunggu', 'Dijawab'].map(f => `<button class="chip" aria-pressed="${S.saring === f}" data-aksi="saring" data-f="${f}">${f}</button>`).join('')}
+    <input class="isian" type="search" placeholder="Cari nama, NIP, tempat tugas, isi" value="${esc(S.cari)}" data-aksi-ubah="cari" aria-label="Cari aduan">
+  </div>
+  <div id="tabel-aduan">${tabelAduanAdmin(aduanTersaring())}</div>`;
+}
+
+function tabelAduanAdmin(daftar) {
+  if (!daftar.length) {
+    return `<div class="panel kosong"><strong>Tidak ada aduan</strong>Tidak ada aduan yang cocok dengan filter ini.</div>`;
+  }
+  const jmlJawaban = id => S.jawaban.filter(j => j.aduan_id === id).length;
+  const baris = daftar.map(a => `<tr>
+      <td data-label="Tanggal dan jam" class="waktu">${fmtTgl(a.tanggal)}<small>${fmtJam(a.jam)}</small></td>
+      <td data-label="Pelapor"><strong>${esc(a.nama)}</strong><small style="display:block;color:var(--abu)">NIP ${esc(a.nip)}<br>${esc(a.tempat_tugas)}</small></td>
+      <td data-label="Isi aduan" class="isi-teks">${esc(a.isi)}${infoEdit(a)}</td>
+      <td data-label="Foto">${tombolFoto(a)}</td>
+      <td data-label="Status">${lencana(a.status)}</td>
+      <td data-label="Aksi"><button class="btn kecil" data-aksi="jawab" data-id="${esc(a.id)}">${jmlJawaban(a.id) ? 'Lihat & jawab' : 'Jawab'}</button></td></tr>`).join('');
+
+  return `<div class="bungkus"><table class="responsif">
+    <thead><tr><th>Tanggal dan jam</th><th>Pelapor</th><th>Isi aduan</th><th>Foto</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody>${baris}</tbody></table></div>`;
+}
+
+function dialogJawab(id) {
+  const a = S.aduan.find(x => x.id === id);
+  if (!a) return;
+
+  const jawabanLama = S.jawaban.filter(j => j.aduan_id === id).map(j => `
+    <div class="jawaban-lama"><small>${esc(j.admin_nama)} · ${fmtTgl(j.tanggal)}, ${fmtJam(j.jam)}</small>${esc(j.isi)}${infoEdit(j)}
+      ${+j.rating ? `<span class="diedit">Penilaian ASN: ${bintangStatis(j.rating)}</span>` : ''}
+      ${j.milik ? `<div><button type="button" class="btn sekunder kecil" data-aksi="edit-jawaban" data-id="${esc(j.id)}">Edit jawaban</button></div>` : ''}
+    </div>`).join('');
+
+  buka(`<h3>Jawab aduan</h3>
+  <div class="kutipan"><small>${esc(a.nama)} · ${esc(a.tempat_tugas)} · ${fmtTgl(a.tanggal)}, ${fmtJam(a.jam)}</small>${esc(a.isi)}${infoEdit(a)}</div>
+  ${jawabanLama}
+  <form data-form="jawab" data-id="${esc(id)}">
+    <div class="baris"><label for="jw">Jawaban dari ${esc(S.user.nama)}</label>
+      <textarea class="isian" id="jw" name="isi" required minlength="3" maxlength="3000"></textarea>
+      <div class="petunjuk">Tanggal dan jam dijawab dicatat otomatis oleh sistem.</div></div>
+    <div class="wadah-galat"></div>
+    <div class="aksi"><button type="button" class="btn sekunder" data-aksi="tutup">Batal</button><button class="btn">Kirim jawaban</button></div>
+  </form>`);
+}
+
+function vPeringkat(k) {
+  const d = S.peringkat || [];
+  const rata = x => x.dinilai ? x.rata.toFixed(1).replace('.', ',') : '–';
+  const adaNilai = x => x.dinilai > 0;
+
+  const baris = d.map(x => `<tr class="${x.urutan <= 3 && adaNilai(x) ? 'juara' : ''}">
+      <td data-label="Peringkat"><span class="nomor">${adaNilai(x) ? x.urutan : '–'}</span></td>
+      <td data-label="Admin"><strong>${esc(x.nama)}</strong>${x.saya ? '<span class="anda">Anda</span>' : ''}</td>
+      <td data-label="Total bintang"><span class="tebal">${x.total}</span> <span class="statis">★</span></td>
+      <td data-label="Rata-rata">${rata(x)}</td>
+      <td data-label="Jawaban dinilai">${x.dinilai}</td>
+      <td data-label="Jawaban ditulis">${x.jawaban}</td></tr>`).join('');
+
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Admin terbaik</h2><p>Diurutkan dari total bintang terbanyak yang diberikan ASN atas jawaban admin.</p></div></div>
+  ${d.length
+    ? `<div class="bungkus"><table class="responsif">
+        <thead><tr><th>Peringkat</th><th>Admin</th><th>Total bintang</th><th>Rata-rata</th><th>Jawaban dinilai</th><th>Jawaban ditulis</th></tr></thead>
+        <tbody>${baris}</tbody></table></div>
+      <p class="petunjuk" style="margin-top:.8rem">Rata-rata dihitung dari jawaban yang sudah dinilai. Jawaban yang diedit kehilangan penilaian sebelumnya. Total dan rata-rata yang sama berbagi peringkat.</p>`
+    : `<div class="panel kosong"><strong>Belum ada data</strong>Peringkat muncul setelah ASN memberi penilaian.</div>`}`;
+}
+
+function vPengguna(k) {
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Pengguna dan admin</h2><p>Buat akun admin baru dan atur password pengguna yang lupa.</p></div></div>
+  <div class="panel"><h3>Buat akun admin</h3>
+    <form data-form="admin-baru" class="form-admin">
+      <div class="baris"><label for="au">Username</label><input class="isian" id="au" name="username" required pattern="[a-z][a-z0-9._-]{2,29}" autocomplete="off" autocapitalize="none" placeholder="contoh: admin.b">
+        <div class="petunjuk">Huruf kecil, diawali huruf.</div></div>
+      <div class="baris"><label for="an">Nama tampilan</label><input class="isian" id="an" name="nama" required placeholder="contoh: Admin B">
+        <div class="petunjuk">Tampil pada jawaban.</div></div>
+      <div class="baris"><label for="ap">Password awal</label><input class="isian" id="ap" name="password" type="password" required minlength="8" autocomplete="new-password">
+        <div class="petunjuk">Minimal 8 karakter.</div></div>
+      <div class="baris" style="align-self:start;padding-top:1.45rem"><button class="btn penuh">Buat admin</button></div>
+    </form></div>
+  <div class="panel"><h3>Daftar pengguna</h3>
+    <div class="saring"><input class="isian" id="cari-user" type="search" placeholder="Cari nama, NIP, atau tempat tugas" data-aksi-ubah="cari-user" aria-label="Cari pengguna"></div>
+    <div id="tabel-user">${tabelUser('')}</div></div>`;
+}
+
+function tabelUser(q) {
+  if (S.users === null) return `<div class="kosong"><strong>Memuat…</strong></div>`;
+  q = q.toLowerCase();
+  const d = S.users.filter(u => !q || (u.nama + ' ' + u.username + ' ' + u.tempat_tugas).toLowerCase().includes(q));
+  if (!d.length) return `<div class="kosong"><strong>Tidak ada pengguna</strong>Coba kata kunci lain.</div>`;
+
+  const baris = d.map(u => `<tr>
+      <td data-label="Nama"><strong>${esc(u.nama)}</strong></td>
+      <td data-label="Peran">${u.role === 'admin' ? 'Admin' : 'ASN'}</td>
+      <td data-label="NIP / username">${esc(u.username)}</td>
+      <td data-label="Tempat bertugas">${esc(u.tempat_tugas || '–')}</td>
+      <td data-label="Aksi"><button class="btn sekunder kecil" data-aksi="reset" data-u="${esc(u.username)}" data-n="${esc(u.nama)}">Reset password</button></td></tr>`).join('');
+  return `<div class="bungkus"><table class="responsif">
+    <thead><tr><th>Nama</th><th>Peran</th><th>NIP / username</th><th>Tempat bertugas</th><th>Aksi</th></tr></thead>
+    <tbody>${baris}</tbody></table></div>`;
+}
+
+function isiTabelUser() {
+  const t = $('#tabel-user'), q = $('#cari-user');
+  if (t) t.innerHTML = tabelUser(q ? q.value : '');
+}
+
+
+/* ---------- profil (semua pengguna) ---------- */
+function vProfil(k) {
+  const u = S.user, asn = u.role === 'asn';
+  k.innerHTML = `
+  <div class="kepala-bagian"><div><h2>Profil</h2><p>Ubah data pribadi dan password akun Anda.</p></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>Informasi pribadi</h3>
+      <form data-form="profil">
+        <div class="baris"><label for="pn">Nama lengkap</label><input class="isian" id="pn" name="nama" required value="${esc(u.nama)}"></div>
+        <div class="baris"><label>${asn ? 'NIP' : 'Username'}</label><input class="isian" value="${esc(u.username)}" disabled>
+          <div class="petunjuk">${asn ? 'NIP tidak dapat diubah.' : 'Username tidak dapat diubah.'}</div></div>
+        <div class="baris"><label for="pt">Tempat bertugas</label><input class="isian" id="pt" name="tempat_tugas" ${asn ? 'required' : ''} value="${esc(u.tempat_tugas)}">
+          ${asn ? '<div class="petunjuk">Perbarui jika Anda pindah tugas. Aduan lama tetap mencatat tempat tugas saat aduan dikirim.</div>' : ''}</div>
+        <button class="btn">Simpan perubahan</button>
+      </form></div>
+    <div class="panel"><h3>Ganti password</h3>
+      <form data-form="password" autocomplete="off">
+        <div class="baris"><label for="pl">Password lama</label><input class="isian" id="pl" name="lama" type="password" required autocomplete="current-password"></div>
+        <div class="baris"><label for="pb">Password baru</label><input class="isian" id="pb" name="baru" type="password" required minlength="8" autocomplete="new-password">
+          <div class="petunjuk">Minimal 8 karakter.</div></div>
+        <div class="baris"><label for="pb2">Ulangi password baru</label><input class="isian" id="pb2" name="baru2" type="password" required minlength="8" autocomplete="new-password"></div>
+        <button class="btn">Ganti password</button>
+      </form></div>
+  </div>`;
+}
+
+
+/* ---------- alur masuk dan keluar ---------- */
+async function masukKeApp(token, user) {
+  S.token = token;
+  simpanToken(token);
+  S.user = user;
+  S.tab = ''; S.saring = 'Semua'; S.cari = '';
+  S.cacheFoto = {}; S.users = null; S.barusaja = new Set();
+  await muatData();
+  tampilApp();
+}
+
+function keluar(tampil = true) {
+  S.token = '';
+  S.user = null;
+  simpanToken('');
+  tutup();
+  tampilAuth('masuk', tampil ? '' : 'Sesi berakhir. Silakan masuk kembali.');
+}
+
+// Muat ulang data sesuai tab yang sedang dibuka. Tab berisi formulir
+// (profil, pengguna) tidak digambar ulang supaya ketikan pengguna tidak hilang.
+async function segarkan() {
+  try {
+    await muatData();
+    if (S.user.role === 'admin' && S.tab === 'pengguna') await muatUser();
+
+    if (S.tab === 'profil') perbaruiPengingat();
+    else if (S.tab === 'pengguna') { isiTabelUser(); perbaruiPengingat(); }
+    else renderTab();
+  } catch (e) { toast(e.message, true); }
+}
+
+
+/* ---------- klik ---------- */
+const AKSI = {
+  mode: el => tampilAuth(el.dataset.mode),
+  keluar: () => keluar(),
+
+  tab: async el => {
+    S.tab = el.dataset.tab;
+    S.barusaja = new Set();
+    tampilApp();
+    await segarkan();
+  },
+  'lihat-menunggu': () => { S.tab = 'masuk'; S.saring = 'Menunggu'; tampilApp(); },
+  'lihat-jawaban': () => { S.tab = 'jawaban'; tampilApp(); },
+
+  nilai: async el => {
+    const j = S.jawaban.find(x => x.id === el.dataset.id);
+    if (!j) return;
+    const bintang = +el.dataset.n;
+    if (+j.rating === bintang) return toast(`Penilaian Anda sudah ${bintang} bintang.`);
+
+    const kotak = cariKotakNilai(j.id);
+    if (kotak) kotak.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    try {
+      const r = await api('beriRating', { id: j.id, bintang });
+      j.rating = String(r.bintang);
+      j.rating_tanggal = r.tanggal;
+      j.rating_jam = r.jam;
+      toast(`Penilaian ${r.bintang} bintang tersimpan. Terima kasih.`);
+    } catch (e) {
+      toast(e.message, true);
+    }
+    const sekarangKotak = cariKotakNilai(j.id);
+    if (sekarangKotak) sekarangKotak.outerHTML = kotakNilai(j);
+  },
+
+  'edit-aduan': el => dialogEdit('aduan', el.dataset.id),
+  'edit-jawaban': el => dialogEdit('jawaban', el.dataset.id),
+  tutup: () => tutup(),
+  'aduan-baru': () => dialogAduanBaru(),
+  jawab: el => dialogJawab(el.dataset.id),
+  saring: el => { S.saring = el.dataset.f; renderTab(); },
+
+  foto: async el => {
+    const id = el.dataset.id;
+    sibuk(el, true, 'Memuat…');
+    try {
+      if (!S.cacheFoto[id]) {
+        const f = await api('foto', { aduan_id: id });
+        S.cacheFoto[id] = `data:${f.mime};base64,${f.data}`;
+      }
+      buka(`<h3>Foto aduan</h3><img class="foto-besar" src="${S.cacheFoto[id]}" alt="Foto yang dilampirkan pada aduan"><div class="aksi"><button class="btn" data-aksi="tutup">Tutup</button></div>`);
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      sibuk(el, false);
+    }
+  },
+
+  reset: el => buka(`<h3>Reset password</h3>
+    <p>Atur password baru untuk <strong>${esc(el.dataset.n)}</strong>. Sampaikan password ini kepada yang bersangkutan.</p>
+    <form data-form="reset" data-u="${esc(el.dataset.u)}">
+      <div class="baris"><label for="rp">Password baru</label>
+        <input class="isian" id="rp" name="password" type="password" required minlength="8" autocomplete="new-password">
+        <div class="petunjuk">Minimal 8 karakter.</div></div>
+      <div class="wadah-galat"></div>
+      <div class="aksi"><button type="button" class="btn sekunder" data-aksi="tutup">Batal</button><button class="btn">Simpan password</button></div>
+    </form>`)
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-aksi]');
+  if (!el) return;
+  const fn = AKSI[el.dataset.aksi];
+  if (fn) fn(el);
+});
+
+document.addEventListener('input', e => {
+  const jenis = e.target.dataset.aksiUbah;
+  if (jenis === 'cari') {
+    S.cari = e.target.value;
+    $('#tabel-aduan').innerHTML = tabelAduanAdmin(aduanTersaring());
+  } else if (jenis === 'cari-user') {
+    isiTabelUser();
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.aksiUbah !== 'foto') return;
+  const file = e.target.files[0];
+  const pratinjau = $('#pratinjau');
+  S.fotoBaru = null;
+  pratinjau.classList.add('sembunyi');
+  if (!file) { S.fotoProses = null; return; }
+
+  // formulir menunggu proses ini selesai sebelum mengirim, jadi foto tidak tertinggal
+  const proses = kompres(file)
+    .then(hasil => {
+      if (S.fotoProses !== proses) return;
+      S.fotoBaru = hasil;
+      pratinjau.src = hasil.url;
+      pratinjau.classList.remove('sembunyi');
+    })
+    .catch(err => {
+      if (S.fotoProses !== proses) return;
+      e.target.value = '';
+      toast(err.message, true);
+    });
+  S.fotoProses = proses;
+});
+
+
+/* ---------- formulir ---------- */
+const FORM = {
+  masuk: async d => {
+    const r = await api('login', d, false);
+    await masukKeApp(r.token, r.user);
+  },
+
+  daftar: async d => {
+    if (d.password !== d.password2) throw new Error('Pengulangan password tidak sama.');
+    await api('daftar', d, false);
+    tampilAuth('masuk', '', { username: d.nip });
+    toast('Akun berhasil dibuat. Silakan masuk dengan NIP Anda.');
+  },
+
+  aduan: async d => {
+    if (S.fotoProses) await S.fotoProses;
+    const foto = S.fotoBaru ? { mime: S.fotoBaru.mime, data: S.fotoBaru.data } : null;
+    await api('buatAduan', { isi: d.isi, foto });
+    S.fotoBaru = null; S.fotoProses = null;
+    tutup();
+    await muatData();
+    S.tab = 'aduan';
+    tampilApp();
+    toast('Aduan berhasil dikirim.');
+  },
+
+  jawab: async (d, f) => {
+    const r = await api('jawab', { aduan_id: f.dataset.id, isi: d.isi });
+    tutup();
+    await muatData();
+    renderTab();
+    toast(`Jawaban terkirim, ${fmtTgl(r.tanggal)} pukul ${fmtJam(r.jam)}.`);
+  },
+
+  'edit-aduan': async (d, f) => {
+    const r = await api('editAduan', { id: f.dataset.id, isi: d.isi });
+    tutup();
+    await muatData();
+    renderTab();
+    toast(r.tidak_berubah ? 'Tidak ada perubahan.' : `Aduan diperbarui, ${fmtTgl(r.tanggal)} pukul ${fmtJam(r.jam)}.`);
+  },
+
+  'edit-jawaban': async (d, f) => {
+    const r = await api('editJawaban', { id: f.dataset.id, isi: d.isi });
+    tutup();
+    await muatData();
+    renderTab();
+    toast(r.tidak_berubah ? 'Tidak ada perubahan.' : `Jawaban diperbarui, ${fmtTgl(r.tanggal)} pukul ${fmtJam(r.jam)}.`);
+  },
+
+  'admin-baru': async (d, f) => {
+    const r = await api('buatAdmin', d);
+    f.reset();
+    await muatUser();
+    isiTabelUser();
+    toast(r.pesan);
+  },
+
+  reset: async (d, f) => {
+    const r = await api('resetPassword', { username: f.dataset.u, password: d.password });
+    tutup();
+    toast(r.pesan);
+  },
+
+  profil: async d => {
+    S.user = await api('updateProfil', d);
+    tampilApp();
+    toast('Profil berhasil diperbarui.');
+  },
+
+  password: async (d, f) => {
+    if (d.baru !== d.baru2) throw new Error('Pengulangan password baru tidak sama.');
+    const r = await api('gantiPassword', { lama: d.lama, baru: d.baru });
+    // server mencabut token lama saat password berubah, pakai token baru
+    S.token = r.token;
+    simpanToken(r.token);
+    f.reset();
+    toast(r.pesan);
+  }
+};
+
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+
+  const jenis = f.dataset.form;
+  const d = dataForm(f);
+  const btn = f.querySelector('button:not([type=button])');
+  sibuk(btn, true);
+
+  try {
+    await FORM[jenis](d, f);
+  } catch (err) {
+    if (jenis === 'masuk' || jenis === 'daftar') {
+      // isian dikembalikan, kecuali password
+      delete d.password; delete d.password2;
+      tampilAuth(jenis, err.message, d);
+    } else {
+      const wadah = f.querySelector('.wadah-galat');
+      if (wadah) wadah.innerHTML = `<div class="galat" role="alert">${esc(err.message)}</div>`;
+      else toast(err.message, true);
+    }
+  } finally {
+    if (btn && btn.isConnected) sibuk(btn, false);
+  }
+});
+
+
+/* ---------- pembaruan otomatis tiap 60 detik ---------- */
+async function pembaruanBerkala() {
+  if (!S.user || !S.token || document.hidden) return;
+  try {
+    await muatData();
+    const sedangMengetik = $('#dlg').open || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+    const bisaDigambarUlang = !sedangMengetik && S.tab !== 'profil' && S.tab !== 'pengguna';
+
+    if (bisaDigambarUlang && S.sidik !== S.sidikTampil) renderTab();
+    else perbaruiPengingat();
+  } catch (e) { /* diam saja, nanti dicoba lagi */ }
+}
+setInterval(pembaruanBerkala, 60000);
+// kembali ke tab browser setelah lama pergi: langsung segarkan
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pembaruanBerkala(); });
+
+
+/* ---------- mulai ---------- */
+(async function mulai() {
+  if (!S.token) return tampilAuth('masuk');
+  $('#app').innerHTML = '<div class="kosong" style="padding-top:20vh"><strong>Memuat…</strong></div>';
+  try {
+    const u = await api('profil');
+    await masukKeApp(S.token, u);
+  } catch (e) {
+    // kalau sesinya yang habis, api() sudah mengarahkan ke halaman masuk sendiri
+    if (S.token) tampilAuth('masuk', e.message);
+  }
+})();
+</script>
+</body>
+</html>
