@@ -16,12 +16,15 @@ const MAKS_FOTO_BYTE = 3 * 1024 * 1024;
 const PUTARAN_HASH = 1000;                 // jangan diubah, hash lama jadi tidak cocok
 const BATAS_GAGAL = 5;                     // salah password sekian kali -> dikunci sementara
 const KUNCI_MENIT = 10;
+const HAPUS_SETELAH_JAM = 24;              // aduan yang sudah dijawab dihapus sekian jam setelah dijawab
 
 const KOLOM = {
   Users:   ['id', 'role', 'username', 'nama', 'nip', 'tempat_tugas', 'salt', 'hash', 'dibuat', 'diubah'],
   Aduan:   ['id', 'nip', 'nama', 'tempat_tugas', 'isi', 'foto_id', 'tanggal', 'jam', 'status', 'diedit_tanggal', 'diedit_jam'],
   Jawaban: ['id', 'aduan_id', 'admin_username', 'admin_nama', 'isi', 'tanggal', 'jam', 'dibaca',
-            'diedit_tanggal', 'diedit_jam', 'rating', 'rating_tanggal', 'rating_jam']
+            'diedit_tanggal', 'diedit_jam', 'rating', 'rating_tanggal', 'rating_jam'],
+  // rekap jawaban yang aduannya sudah dihapus: hanya untuk peringkat admin, tanpa isi dan tanpa data pelapor
+  Arsip:   ['jawaban_id', 'admin_username', 'tanggal', 'rating', 'rating_tanggal', 'rating_jam', 'dihapus']
 };
 
 
@@ -61,7 +64,76 @@ function setupAwal() {
   if (!cariUser(username)) buatUser('admin', username, nama, '', '', password);
 
   folderFoto();
+  pasangPemicu();
   Logger.log('Setup selesai.');
+}
+
+// ---------- hapus otomatis aduan yang sudah dijawab ----------
+
+// Pemicu berjalan tiap 30 menit, jadi penghapusan bisa terlambat paling lama sekitar 30 menit.
+function pasangPemicu() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'hapusAduanTerjawab') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('hapusAduanTerjawab').timeBased().everyMinutes(30).create();
+}
+
+// Jam tersimpan sebagai teks WIB (Jakarta tidak punya waktu musim panas, jadi +07:00 selalu benar).
+function waktuMs(tanggal, jam) {
+  return new Date(tanggal + 'T' + jam + '+07:00').getTime();
+}
+
+// Aduan berstatus Dijawab dihapus kalau jawaban terakhirnya sudah lewat HAPUS_SETELAH_JAM.
+// Yang ikut terhapus: baris aduan, baris jawaban, dan foto di Drive (masuk tempat sampah).
+function hapusAduanTerjawab() {
+  const batas = Date.now() - HAPUS_SETELAH_JAM * 3600000;
+
+  return kunci(function () {
+    const semuaJawaban = rows('Jawaban');
+    const terakhir = {};   // id aduan -> waktu jawaban terbaru
+    semuaJawaban.forEach(function (j) {
+      const t = waktuMs(j.tanggal, j.jam);
+      if (!isNaN(t) && t > (terakhir[j.aduan_id] || 0)) terakhir[j.aduan_id] = t;
+    });
+
+    const lewat = rows('Aduan').filter(function (a) {
+      return a.status === 'Dijawab' && terakhir[a.id] && terakhir[a.id] <= batas;
+    });
+    if (!lewat.length) return 0;
+
+    const idLewat = {};
+    lewat.forEach(function (a) { idLewat[a.id] = true; });
+    const jawabanLewat = semuaJawaban.filter(function (j) { return idLewat[j.aduan_id]; });
+
+    // 1) rekap dulu ke Arsip (dilewati kalau sudah ada, jadi aman kalau proses sempat terhenti)
+    const sudahAda = {};
+    rows('Arsip').forEach(function (r) { sudahAda[r.jawaban_id] = true; });
+    const waktuHapus = sekarangIso();
+    jawabanLewat.forEach(function (j) {
+      if (sudahAda[j.id]) return;
+      tambah('Arsip', {
+        jawaban_id: j.id, admin_username: j.admin_username, tanggal: j.tanggal,
+        rating: j.rating, rating_tanggal: j.rating_tanggal, rating_jam: j.rating_jam, dihapus: waktuHapus
+      });
+    });
+
+    // 2) foto
+    lewat.forEach(function (a) {
+      if (!a.foto_id) return;
+      try { DriveApp.getFileById(a.foto_id).setTrashed(true); } catch (e) { /* sudah hilang, abaikan */ }
+    });
+
+    // 3) baris sheet
+    hapusBaris('Jawaban', jawabanLewat.map(function (j) { return j._row; }));
+    hapusBaris('Aduan', lewat.map(function (a) { return a._row; }));
+    return lewat.length;
+  });
+}
+
+// Hapus dari baris paling bawah, supaya nomor baris lainnya tidak bergeser.
+function hapusBaris(nama, daftarBaris) {
+  const s = sheet(nama);
+  daftarBaris.sort(function (p, q) { return q - p; }).forEach(function (r) { s.deleteRow(r); });
 }
 
 
@@ -388,9 +460,11 @@ function peringkat(req, user) {
 // Total dan rata-rata sama persis = peringkat kembar (urutan 1, 1, 3, ...).
 function hitungPeringkat(semuaJawaban, usernameSaya) {
   const daftarAdmin = rows('Users').filter(function (u) { return u.role === 'admin'; });
+  // jawaban yang aduannya sudah dihapus tetap dihitung lewat Arsip
+  const semua = semuaJawaban.concat(rows('Arsip'));
 
   const hasil = daftarAdmin.map(function (ad) {
-    const milik = semuaJawaban.filter(function (j) { return j.admin_username === ad.username; });
+    const milik = semua.filter(function (j) { return j.admin_username === ad.username; });
     const dinilai = milik.filter(function (j) { return Number(j.rating) >= 1; });
     const total = dinilai.reduce(function (t, j) { return t + Number(j.rating); }, 0);
     return {
