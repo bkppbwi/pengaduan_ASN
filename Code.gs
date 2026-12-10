@@ -65,6 +65,24 @@ function setupAwal() {
 }
 
 
+// Jalankan sekali kalau di Sheet sudah ada data lama yang jam/tanggalnya rusak.
+// Semua sel dikembalikan menjadi teks. Aman diulang.
+function perbaikiFormat() {
+  Object.keys(KOLOM).forEach(function (nama) {
+    const s = sheet(nama);
+    if (!s || s.getLastRow() < 2) return;
+    const area = s.getRange(2, 1, s.getLastRow() - 1, s.getLastColumn());
+    const header = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
+    const bersih = area.getValues().map(function (baris) {
+      return baris.map(function (v, i) { return teksDariSel(v, header[i]); });
+    });
+    area.setNumberFormat('@');
+    area.setValues(bersih);
+  });
+  Logger.log('Format Sheet sudah diperbaiki.');
+}
+
+
 // ---------- pintu masuk API ----------
 
 const AKSI_PUBLIK = { daftar: daftar, login: login };
@@ -526,6 +544,17 @@ function sheet(nama) {
   return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nama);
 }
 
+// Sheet kadang mengubah teks "08:00:00" atau "2026-12-10" menjadi tipe tanggal sendiri.
+// Di sini nilai seperti itu dikembalikan ke teks sesuai nama kolomnya.
+function teksDariSel(v, kolom) {
+  if (v === undefined || v === null) return '';
+  if (!(v instanceof Date)) return String(v);
+  const zona = SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone();
+  if (kolom === 'jam' || /_jam$/.test(kolom)) return Utilities.formatDate(v, zona, 'HH:mm:ss');
+  if (kolom === 'dibuat' || kolom === 'diubah') return Utilities.formatDate(v, zona, "yyyy-MM-dd'T'HH:mm:ss");
+  return Utilities.formatDate(v, zona, 'yyyy-MM-dd');
+}
+
 // Baca seluruh sheet jadi array objek. _row = nomor baris di sheet (untuk update).
 function rows(nama) {
   const s = sheet(nama);
@@ -534,9 +563,7 @@ function rows(nama) {
   const header = data.shift();
   return data.map(function (baris, i) {
     const o = { _row: i + 2 };
-    header.forEach(function (k, c) {
-      o[k] = baris[c] === undefined || baris[c] === null ? '' : String(baris[c]);
-    });
+    header.forEach(function (k, c) { o[k] = teksDariSel(baris[c], k); });
     return o;
   });
 }
@@ -552,7 +579,10 @@ function cariUser(username) {
 function tambah(nama, obj) {
   const s = sheet(nama);
   const header = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
-  s.appendRow(header.map(function (k) { return obj[k] === undefined ? '' : String(obj[k]); }));
+  const sel = s.getRange(s.getLastRow() + 1, 1, 1, header.length);
+  // format teks diatur dulu, baru diisi, supaya jam dan tanggal tidak diubah Sheet
+  sel.setNumberFormat('@');
+  sel.setValues([header.map(function (k) { return obj[k] === undefined ? '' : String(obj[k]); })]);
 }
 
 // Ubah beberapa kolom di satu baris, dengan satu kali tulis.
@@ -561,12 +591,13 @@ function ubah(nama, baris, isian) {
   const lebar = s.getLastColumn();
   const header = s.getRange(1, 1, 1, lebar).getValues()[0];
   const sel = s.getRange(baris, 1, 1, lebar);
-  const nilai = sel.getValues()[0];
+  const nilai = sel.getValues()[0].map(function (v, i) { return teksDariSel(v, header[i]); });
 
   Object.keys(isian).forEach(function (k) {
     const c = header.indexOf(k);
     if (c >= 0) nilai[c] = String(isian[k]);
   });
+  sel.setNumberFormat('@');
   sel.setValues([nilai]);
 }
 
