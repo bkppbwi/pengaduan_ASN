@@ -515,7 +515,7 @@ function vAduanSaya(k) {
       <td data-label="Aksi"><button class="btn sekunder kecil" data-aksi="edit-aduan" data-id="${esc(a.id)}">Edit</button></td></tr>`).join('');
 
   k.innerHTML = `
-  <div class="kepala-bagian"><div><h2>Aduan saya</h2><p>Aduan yang Anda kirim. Aduan yang sudah dijawab otomatis dihapus ${JAM_HAPUS} jam setelah dijawab.</p></div>
+  <div class="kepala-bagian"><div><h2>Aduan saya</h2><p>Aduan yang sudah dijawab otomatis terjapus setelah ${JAM_HAPUS} jam dijawab.</p></div>
     <button class="btn" data-aksi="aduan-baru">Tulis aduan</button></div>
   ${ringkasan()}
   ${S.aduan.length
